@@ -1,0 +1,2012 @@
+{
+  "title": "KURS90 Zusatz-Lebensmittel",
+  "note": "Wiederkehrende Produkte (FRoSTA, EDEKA, Mühlenhof, vegan, Thermomix). Keine Yazio-Daten. Schätzwerte, Packung prüfen.",
+  "foods": [
+    {
+      "id": "frosta-brokkoli",
+      "name": "FRoSTA Brokkoli",
+      "aliases": [
+        "Frosta Brokkoli"
+      ],
+      "category": "Gemüse",
+      "portionName": "400 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 34,
+      "protein100": 2.8,
+      "carbs100": 6.6,
+      "fat100": 0.4,
+      "fiber100": 2.6,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-blumenkohl",
+      "name": "FRoSTA Blumenkohl",
+      "aliases": [
+        "Frosta Blumenkohl"
+      ],
+      "category": "Gemüse",
+      "portionName": "400 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 25,
+      "protein100": 1.9,
+      "carbs100": 5,
+      "fat100": 0.3,
+      "fiber100": 2,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-rosenkohl",
+      "name": "FRoSTA Rosenkohl",
+      "aliases": [
+        "Frosta Rosenkohl"
+      ],
+      "category": "Gemüse",
+      "portionName": "400 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 43,
+      "protein100": 3.4,
+      "carbs100": 9,
+      "fat100": 0.3,
+      "fiber100": 3.8,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-erbsen",
+      "name": "FRoSTA Erbsen",
+      "aliases": [
+        "Frosta Erbsen"
+      ],
+      "category": "Gemüse",
+      "portionName": "400 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 81,
+      "protein100": 5.4,
+      "carbs100": 14.5,
+      "fat100": 0.4,
+      "fiber100": 5.5,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-karotten",
+      "name": "FRoSTA Karotten",
+      "aliases": [
+        "Frosta Karotten",
+        "Möhren"
+      ],
+      "category": "Gemüse",
+      "portionName": "400 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 41,
+      "protein100": 0.9,
+      "carbs100": 9.6,
+      "fat100": 0.2,
+      "fiber100": 2.8,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-prinzessbohnen",
+      "name": "FRoSTA Prinzessbohnen",
+      "aliases": [
+        "Frosta Prinzessbohnen"
+      ],
+      "category": "Gemüse",
+      "portionName": "400 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 31,
+      "protein100": 1.8,
+      "carbs100": 7,
+      "fat100": 0.1,
+      "fiber100": 2.7,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-brechbohnen",
+      "name": "FRoSTA Brechbohnen",
+      "aliases": [
+        "Frosta Brechbohnen"
+      ],
+      "category": "Gemüse",
+      "portionName": "400 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 31,
+      "protein100": 1.8,
+      "carbs100": 7,
+      "fat100": 0.1,
+      "fiber100": 2.7,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-spinat",
+      "name": "FRoSTA Spinat",
+      "aliases": [
+        "Frosta Spinat"
+      ],
+      "category": "Gemüse",
+      "portionName": "400 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 23,
+      "protein100": 2.9,
+      "carbs100": 3.6,
+      "fat100": 0.4,
+      "fiber100": 2.2,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-rahmspinat",
+      "name": "FRoSTA Rahmspinat",
+      "aliases": [
+        "Frosta Rahmspinat"
+      ],
+      "category": "Gemüse",
+      "portionName": "400 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 78,
+      "protein100": 3.1,
+      "carbs100": 4.5,
+      "fat100": 5.2,
+      "fiber100": 2.1,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-sommergemuese",
+      "name": "FRoSTA Sommergemüse",
+      "aliases": [
+        "Frosta Sommergemuese"
+      ],
+      "category": "Gemüse",
+      "portionName": "400 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 38,
+      "protein100": 1.6,
+      "carbs100": 6.5,
+      "fat100": 0.8,
+      "fiber100": 2.2,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-buttergemuese",
+      "name": "FRoSTA Buttergemüse",
+      "aliases": [
+        "Frosta Buttergemuese"
+      ],
+      "category": "Gemüse",
+      "portionName": "400 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 72,
+      "protein100": 1.8,
+      "carbs100": 7.2,
+      "fat100": 4.1,
+      "fiber100": 2.4,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-lieblingsgemuese",
+      "name": "FRoSTA Lieblingsgemüse Mix",
+      "aliases": [
+        "Lieblingsgemuese",
+        "Frosta Mix"
+      ],
+      "category": "Gemüse",
+      "portionName": "400 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 42,
+      "protein100": 2.1,
+      "carbs100": 6.8,
+      "fat100": 0.9,
+      "fiber100": 2.4,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-mix-italien",
+      "name": "FRoSTA Italienische Küche",
+      "aliases": [
+        "Frosta Italien"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "400 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 58,
+      "protein100": 2.2,
+      "carbs100": 8.5,
+      "fat100": 1.8,
+      "fiber100": 2.2,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-mix-mediterran",
+      "name": "FRoSTA Mediterrane Küche",
+      "aliases": [
+        "Frosta Mediterran"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "400 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 62,
+      "protein100": 2.3,
+      "carbs100": 8.2,
+      "fat100": 2.2,
+      "fiber100": 2.3,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-mix-asia",
+      "name": "FRoSTA Asiatische Küche",
+      "aliases": [
+        "Frosta Asia"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "400 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 55,
+      "protein100": 2.4,
+      "carbs100": 8.8,
+      "fat100": 1.4,
+      "fiber100": 2.2,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-mix-mexiko",
+      "name": "FRoSTA Mexikanische Küche",
+      "aliases": [
+        "Frosta Mexiko"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "400 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 60,
+      "protein100": 2.5,
+      "carbs100": 9.2,
+      "fat100": 1.6,
+      "fiber100": 2.4,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-mix-thai",
+      "name": "FRoSTA Thai Küche",
+      "aliases": [
+        "Frosta Thai"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "400 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 64,
+      "protein100": 2.3,
+      "carbs100": 9.5,
+      "fat100": 1.9,
+      "fiber100": 2.2,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-mix-landhaus",
+      "name": "FRoSTA Landhaus Küche",
+      "aliases": [
+        "Frosta Landhaus"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "400 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 52,
+      "protein100": 2.1,
+      "carbs100": 7.8,
+      "fat100": 1.5,
+      "fiber100": 2.3,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-pfanne-toscana",
+      "name": "FRoSTA Alla Toscana",
+      "aliases": [
+        "Alla Toscana"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "1 Pfanne",
+      "unit": "g",
+      "gramsPerPortion": 300,
+      "kcal100": 78,
+      "protein100": 2.6,
+      "carbs100": 9.4,
+      "fat100": 3.2,
+      "fiber100": 2.2,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-pfanne-mediterranea",
+      "name": "FRoSTA Alla Mediterranea",
+      "aliases": [
+        "Alla Mediterranea"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "1 Pfanne",
+      "unit": "g",
+      "gramsPerPortion": 300,
+      "kcal100": 82,
+      "protein100": 2.7,
+      "carbs100": 9.1,
+      "fat100": 3.6,
+      "fiber100": 2.3,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-pfanne-italiana",
+      "name": "FRoSTA All Italiana",
+      "aliases": [
+        "All Italiana"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "1 Pfanne",
+      "unit": "g",
+      "gramsPerPortion": 300,
+      "kcal100": 75,
+      "protein100": 2.5,
+      "carbs100": 9.2,
+      "fat100": 3.1,
+      "fiber100": 2.2,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-pfanne-sommergarten",
+      "name": "FRoSTA Sommergarten",
+      "aliases": [
+        "Sommergarten"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "1 Pfanne",
+      "unit": "g",
+      "gramsPerPortion": 300,
+      "kcal100": 55,
+      "protein100": 2.1,
+      "carbs100": 8.4,
+      "fat100": 1.6,
+      "fiber100": 2.4,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-pfanne-curry-kokos",
+      "name": "FRoSTA Curry Kokos",
+      "aliases": [
+        "Curry Kokos"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "1 Pfanne",
+      "unit": "g",
+      "gramsPerPortion": 300,
+      "kcal100": 95,
+      "protein100": 2.8,
+      "carbs100": 10.2,
+      "fat100": 4.6,
+      "fiber100": 2.5,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-pfanne-asia-curry",
+      "name": "FRoSTA Style Asia Curry",
+      "aliases": [
+        "Asia Curry"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "1 Pfanne",
+      "unit": "g",
+      "gramsPerPortion": 300,
+      "kcal100": 90,
+      "protein100": 2.9,
+      "carbs100": 11.1,
+      "fat100": 3.8,
+      "fiber100": 2.4,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-pfanne-rotes-curry",
+      "name": "FRoSTA Rotes Curry",
+      "aliases": [
+        "Rotes Curry"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "1 Pfanne",
+      "unit": "g",
+      "gramsPerPortion": 300,
+      "kcal100": 88,
+      "protein100": 2.7,
+      "carbs100": 10.8,
+      "fat100": 3.9,
+      "fiber100": 2.3,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-pfanne-kartoffel-champignon",
+      "name": "FRoSTA Kartoffel Champignon",
+      "aliases": [
+        "Kartoffel Champignon"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "1 Pfanne",
+      "unit": "g",
+      "gramsPerPortion": 300,
+      "kcal100": 85,
+      "protein100": 2.4,
+      "carbs100": 11.5,
+      "fat100": 3.2,
+      "fiber100": 2.1,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-pfanne-ratatouille",
+      "name": "FRoSTA Ratatouille",
+      "aliases": [
+        "Ratatouille"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "1 Pfanne",
+      "unit": "g",
+      "gramsPerPortion": 300,
+      "kcal100": 50,
+      "protein100": 1.6,
+      "carbs100": 7.2,
+      "fat100": 1.8,
+      "fiber100": 2.4,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-pfanne-oriental",
+      "name": "FRoSTA Orientalische Art",
+      "aliases": [
+        "Orientalische Art"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "1 Pfanne",
+      "unit": "g",
+      "gramsPerPortion": 300,
+      "kcal100": 70,
+      "protein100": 2.3,
+      "carbs100": 9.4,
+      "fat100": 2.6,
+      "fiber100": 2.5,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "frosta-pfanne-provence",
+      "name": "FRoSTA Gemüsepfanne Provence",
+      "aliases": [
+        "Provence Pfanne"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "1 Pfanne",
+      "unit": "g",
+      "gramsPerPortion": 300,
+      "kcal100": 51,
+      "protein100": 1.7,
+      "carbs100": 8.5,
+      "fat100": 1.6,
+      "fiber100": 2.3,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "edeka-fitness-salat",
+      "name": "EDEKA Fitness Salat",
+      "aliases": [
+        "Fitness Salat"
+      ],
+      "category": "Salate",
+      "portionName": "300 g Schale",
+      "unit": "g",
+      "gramsPerPortion": 300,
+      "kcal100": 85,
+      "protein100": 5.5,
+      "carbs100": 6.8,
+      "fat100": 3.8,
+      "fiber100": 2.2,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "edeka-blattsalat-mix",
+      "name": "EDEKA Blattsalat Mix",
+      "aliases": [
+        "Blattsalat Mix"
+      ],
+      "category": "Salate",
+      "portionName": "150 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 150,
+      "kcal100": 16,
+      "protein100": 1.3,
+      "carbs100": 2.4,
+      "fat100": 0.2,
+      "fiber100": 1.4,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "edeka-feldsalat",
+      "name": "EDEKA Feldsalat",
+      "aliases": [
+        "Feldsalat"
+      ],
+      "category": "Salate",
+      "portionName": "125 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 125,
+      "kcal100": 21,
+      "protein100": 2.2,
+      "carbs100": 3.6,
+      "fat100": 0.4,
+      "fiber100": 1.7,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "edeka-gourmet-salat",
+      "name": "EDEKA Gourmet Salat",
+      "aliases": [
+        "Gourmet Salat"
+      ],
+      "category": "Salate",
+      "portionName": "150 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 150,
+      "kcal100": 18,
+      "protein100": 1.4,
+      "carbs100": 2.6,
+      "fat100": 0.3,
+      "fiber100": 1.5,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "edeka-baby-leaf",
+      "name": "EDEKA Baby Leaf Mix",
+      "aliases": [
+        "Baby Leaf"
+      ],
+      "category": "Salate",
+      "portionName": "150 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 150,
+      "kcal100": 17,
+      "protein100": 1.5,
+      "carbs100": 2.2,
+      "fat100": 0.3,
+      "fiber100": 1.6,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "edeka-rucola-mix",
+      "name": "EDEKA Rucola Mix",
+      "aliases": [
+        "Rucola Mix"
+      ],
+      "category": "Salate",
+      "portionName": "100 g Beutel",
+      "unit": "g",
+      "gramsPerPortion": 100,
+      "kcal100": 25,
+      "protein100": 2.6,
+      "carbs100": 3.7,
+      "fat100": 0.7,
+      "fiber100": 1.6,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "edeka-rohkost-mix",
+      "name": "EDEKA Rohkost Mix",
+      "aliases": [
+        "Rohkost Mix"
+      ],
+      "category": "Salate",
+      "portionName": "300 g Schale",
+      "unit": "g",
+      "gramsPerPortion": 300,
+      "kcal100": 32,
+      "protein100": 1.2,
+      "carbs100": 6.4,
+      "fat100": 0.3,
+      "fiber100": 2.4,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "edeka-bunter-salat",
+      "name": "EDEKA Bunter Salat Mix",
+      "aliases": [
+        "Bunter Salat Mix"
+      ],
+      "category": "Salate",
+      "portionName": "300 g Schale",
+      "unit": "g",
+      "gramsPerPortion": 300,
+      "kcal100": 18,
+      "protein100": 1.3,
+      "carbs100": 2.8,
+      "fat100": 0.3,
+      "fiber100": 1.5,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "edeka-bowl-haehnchen",
+      "name": "EDEKA Hähnchen Bowl",
+      "aliases": [
+        "Haehnchen Bowl"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "1 Bowl",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 132,
+      "protein100": 9.5,
+      "carbs100": 12,
+      "fat100": 4.8,
+      "fiber100": 2.1,
+      "diet": "normal",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "edeka-bowl-thunfisch",
+      "name": "EDEKA Thunfisch Bowl",
+      "aliases": [
+        "Thunfisch Bowl"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "1 Bowl",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 128,
+      "protein100": 10.2,
+      "carbs100": 11.5,
+      "fat100": 4.2,
+      "fiber100": 2,
+      "diet": "normal",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "edeka-bowl-couscous",
+      "name": "EDEKA Couscous Bowl",
+      "aliases": [
+        "Couscous Bowl"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "1 Bowl",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 142,
+      "protein100": 5.2,
+      "carbs100": 18,
+      "fat100": 4.6,
+      "fiber100": 3.2,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "edeka-bowl-quinoa",
+      "name": "EDEKA Quinoa Bowl",
+      "aliases": [
+        "Quinoa Bowl"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "1 Bowl",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 138,
+      "protein100": 5.8,
+      "carbs100": 16.5,
+      "fat100": 4.9,
+      "fiber100": 3.4,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "edeka-bowl-falafel",
+      "name": "EDEKA Falafel Bowl",
+      "aliases": [
+        "Falafel Bowl"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "1 Bowl",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 148,
+      "protein100": 5.5,
+      "carbs100": 16,
+      "fat100": 6.2,
+      "fiber100": 3.5,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "edeka-bowl-veggie",
+      "name": "EDEKA Veggie Bowl",
+      "aliases": [
+        "Veggie Bowl"
+      ],
+      "category": "Fertiggerichte",
+      "portionName": "1 Bowl",
+      "unit": "g",
+      "gramsPerPortion": 400,
+      "kcal100": 118,
+      "protein100": 4.2,
+      "carbs100": 14,
+      "fat100": 4.1,
+      "fiber100": 3.2,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "mh-haehnchenbrust",
+      "name": "Mühlenhof Hähnchenbrustfilet",
+      "aliases": [
+        "Haehnchenbrustfilet",
+        "Haehnchenbrust"
+      ],
+      "category": "Geflügel",
+      "portionName": "200 g",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 120,
+      "protein100": 22.5,
+      "carbs100": 0,
+      "fat100": 2.6,
+      "fiber100": 0,
+      "diet": "normal",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "mh-innenfilet",
+      "name": "Mühlenhof Hähnchen-Innenfilet",
+      "aliases": [
+        "Innenfilet"
+      ],
+      "category": "Geflügel",
+      "portionName": "200 g",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 112,
+      "protein100": 23.1,
+      "carbs100": 0,
+      "fat100": 1.8,
+      "fiber100": 0,
+      "diet": "normal",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "mh-minutensteaks",
+      "name": "Mühlenhof Hähnchen-Minutensteaks",
+      "aliases": [
+        "Minutensteaks"
+      ],
+      "category": "Geflügel",
+      "portionName": "200 g",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 118,
+      "protein100": 22.2,
+      "carbs100": 0,
+      "fat100": 2.4,
+      "fiber100": 0,
+      "diet": "normal",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "mh-geschnetzeltes",
+      "name": "Mühlenhof Hähnchengeschnetzeltes",
+      "aliases": [
+        "Geschnetzeltes"
+      ],
+      "category": "Geflügel",
+      "portionName": "200 g",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 122,
+      "protein100": 21.8,
+      "carbs100": 0.4,
+      "fat100": 2.8,
+      "fiber100": 0,
+      "diet": "normal",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "mh-putenbrust",
+      "name": "Mühlenhof Putenbrustfilet",
+      "aliases": [
+        "Putenbrustfilet"
+      ],
+      "category": "Geflügel",
+      "portionName": "200 g",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 114,
+      "protein100": 23.7,
+      "carbs100": 0,
+      "fat100": 1.5,
+      "fiber100": 0,
+      "diet": "normal",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "mh-putenschnitzel",
+      "name": "Mühlenhof Putenschnitzel",
+      "aliases": [
+        "Putenschnitzel"
+      ],
+      "category": "Geflügel",
+      "portionName": "150 g",
+      "unit": "g",
+      "gramsPerPortion": 150,
+      "kcal100": 118,
+      "protein100": 22.4,
+      "carbs100": 0.6,
+      "fat100": 2.2,
+      "fiber100": 0,
+      "diet": "normal",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "mh-putenstreifen",
+      "name": "Mühlenhof Putenstreifen",
+      "aliases": [
+        "Putenstreifen"
+      ],
+      "category": "Geflügel",
+      "portionName": "200 g",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 116,
+      "protein100": 23,
+      "carbs100": 0.3,
+      "fat100": 1.9,
+      "fiber100": 0,
+      "diet": "normal",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "mh-gefluegelhack",
+      "name": "Mühlenhof Geflügelhackfleisch",
+      "aliases": [
+        "Gefluegelhack"
+      ],
+      "category": "Geflügel",
+      "portionName": "200 g",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 143,
+      "protein100": 17.4,
+      "carbs100": 0,
+      "fat100": 8.1,
+      "fiber100": 0,
+      "diet": "normal",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-haehnchen-nuggets",
+      "name": "Vegane Hähnchen Nuggets",
+      "aliases": [
+        "Vegane Nuggets",
+        "Haehnchen Nuggets vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "200 g",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 228,
+      "protein100": 13,
+      "carbs100": 18,
+      "fat100": 11,
+      "fiber100": 3.2,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-nuggets",
+      "name": "Vegane Nuggets",
+      "aliases": [
+        "Nuggets vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "200 g",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 225,
+      "protein100": 12.5,
+      "carbs100": 18.5,
+      "fat100": 10.8,
+      "fiber100": 3,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-schnitzel",
+      "name": "Vegane Schnitzel",
+      "aliases": [
+        "Schnitzel vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "150 g",
+      "unit": "g",
+      "gramsPerPortion": 150,
+      "kcal100": 205,
+      "protein100": 14,
+      "carbs100": 16,
+      "fat100": 9.5,
+      "fiber100": 3.4,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-haehnchen-filetstuecke",
+      "name": "Vegane Hähnchen Filetstücke",
+      "aliases": [
+        "Filetstuecke vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "200 g",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 148,
+      "protein100": 16,
+      "carbs100": 6.2,
+      "fat100": 5.8,
+      "fiber100": 2.4,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-haehnchenstreifen",
+      "name": "Vegane Hähnchenstreifen",
+      "aliases": [
+        "Haehnchenstreifen vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "200 g",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 155,
+      "protein100": 17,
+      "carbs100": 5.8,
+      "fat100": 6.1,
+      "fiber100": 2.2,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-chicken-wings",
+      "name": "Vegane Chicken Wings",
+      "aliases": [
+        "Wings vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "200 g",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 238,
+      "protein100": 14,
+      "carbs100": 17,
+      "fat100": 12,
+      "fiber100": 2.8,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-frikadellen",
+      "name": "Vegane Frikadellen",
+      "aliases": [
+        "Frikadellen vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "2 Stück",
+      "unit": "g",
+      "gramsPerPortion": 160,
+      "kcal100": 192,
+      "protein100": 14,
+      "carbs100": 11,
+      "fat100": 9.8,
+      "fiber100": 3.5,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-cevapcici",
+      "name": "Vegane Cevapcici",
+      "aliases": [
+        "Cevapcici vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "4 Stück",
+      "unit": "g",
+      "gramsPerPortion": 160,
+      "kcal100": 185,
+      "protein100": 15,
+      "carbs100": 8.4,
+      "fat100": 9.2,
+      "fiber100": 3.1,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-burger-patties",
+      "name": "Vegane Burger Patties",
+      "aliases": [
+        "Burger Patty vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "1 Patty",
+      "unit": "g",
+      "gramsPerPortion": 90,
+      "kcal100": 210,
+      "protein100": 16,
+      "carbs100": 8.5,
+      "fat100": 11,
+      "fiber100": 3.2,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-bratwurst",
+      "name": "Vegane Bratwurst",
+      "aliases": [
+        "Bratwurst vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "1 Stück",
+      "unit": "g",
+      "gramsPerPortion": 80,
+      "kcal100": 205,
+      "protein100": 14,
+      "carbs100": 7.2,
+      "fat100": 12,
+      "fiber100": 2.8,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-rostbratwurst",
+      "name": "Vegane Rostbratwürstchen",
+      "aliases": [
+        "Rostbratwuerstchen vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "2 Stück",
+      "unit": "g",
+      "gramsPerPortion": 80,
+      "kcal100": 198,
+      "protein100": 13.5,
+      "carbs100": 7,
+      "fat100": 11.5,
+      "fiber100": 2.6,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-hack",
+      "name": "Vegane Hack-Alternative",
+      "aliases": [
+        "Hack vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "200 g",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 142,
+      "protein100": 16,
+      "carbs100": 5.4,
+      "fat100": 6.2,
+      "fiber100": 3.8,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-fleischwurst",
+      "name": "Vegane Fleischwurst",
+      "aliases": [
+        "Fleischwurst vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "3 Scheiben",
+      "unit": "g",
+      "gramsPerPortion": 45,
+      "kcal100": 218,
+      "protein100": 12,
+      "carbs100": 4.8,
+      "fat100": 16,
+      "fiber100": 2.1,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-aufschnitt",
+      "name": "Veganer Aufschnitt",
+      "aliases": [
+        "Aufschnitt vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "3 Scheiben",
+      "unit": "g",
+      "gramsPerPortion": 45,
+      "kcal100": 182,
+      "protein100": 14,
+      "carbs100": 3.2,
+      "fat100": 12,
+      "fiber100": 1.8,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-salami",
+      "name": "Vegane Salami",
+      "aliases": [
+        "Salami vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "6 Scheiben",
+      "unit": "g",
+      "gramsPerPortion": 30,
+      "kcal100": 242,
+      "protein100": 18,
+      "carbs100": 4.1,
+      "fat100": 16,
+      "fiber100": 2,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-mortadella",
+      "name": "Vegane Mortadella",
+      "aliases": [
+        "Mortadella vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "3 Scheiben",
+      "unit": "g",
+      "gramsPerPortion": 45,
+      "kcal100": 228,
+      "protein100": 13,
+      "carbs100": 3.8,
+      "fat100": 17,
+      "fiber100": 1.6,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-haehnchen-art",
+      "name": "Vegane Hähnchen-Art",
+      "aliases": [
+        "Haehnchen-Art vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "100 g",
+      "unit": "g",
+      "gramsPerPortion": 100,
+      "kcal100": 148,
+      "protein100": 17,
+      "carbs100": 4.2,
+      "fat100": 6.4,
+      "fiber100": 2,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-doener-art",
+      "name": "Vegane Döner-Art",
+      "aliases": [
+        "Doener vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "100 g",
+      "unit": "g",
+      "gramsPerPortion": 100,
+      "kcal100": 168,
+      "protein100": 16,
+      "carbs100": 5.5,
+      "fat100": 8.2,
+      "fiber100": 2.4,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-gyros-art",
+      "name": "Vegane Gyros-Art",
+      "aliases": [
+        "Gyros vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "100 g",
+      "unit": "g",
+      "gramsPerPortion": 100,
+      "kcal100": 175,
+      "protein100": 16,
+      "carbs100": 4.8,
+      "fat100": 9.1,
+      "fiber100": 2.2,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-backfisch",
+      "name": "Vegane Backfisch-Stäbchen",
+      "aliases": [
+        "Backfisch vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "200 g",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 218,
+      "protein100": 8.2,
+      "carbs100": 22,
+      "fat100": 10.5,
+      "fiber100": 2.8,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-fischfilets",
+      "name": "Vegane Fischfilets",
+      "aliases": [
+        "Fischfilet vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "150 g",
+      "unit": "g",
+      "gramsPerPortion": 150,
+      "kcal100": 176,
+      "protein100": 12,
+      "carbs100": 8.4,
+      "fat100": 9.2,
+      "fiber100": 2.4,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-fisch-burger",
+      "name": "Vegane Fisch-Burger",
+      "aliases": [
+        "Fischburger vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "1 Stück",
+      "unit": "g",
+      "gramsPerPortion": 110,
+      "kcal100": 208,
+      "protein100": 11,
+      "carbs100": 16,
+      "fat100": 10,
+      "fiber100": 2.6,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-thun-alt",
+      "name": "Vegane Thunfisch-Alternative",
+      "aliases": [
+        "Thunfisch vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "1 Dose",
+      "unit": "g",
+      "gramsPerPortion": 150,
+      "kcal100": 118,
+      "protein100": 14,
+      "carbs100": 3.2,
+      "fat100": 4.8,
+      "fiber100": 1.8,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-lachs-alt",
+      "name": "Vegane Lachs-Alternative",
+      "aliases": [
+        "Lachs vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "100 g",
+      "unit": "g",
+      "gramsPerPortion": 100,
+      "kcal100": 178,
+      "protein100": 12,
+      "carbs100": 4.5,
+      "fat100": 11,
+      "fiber100": 1.6,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "skyr-natur",
+      "name": "Skyr Natur",
+      "aliases": [
+        "Skyr"
+      ],
+      "category": "Milchprodukte",
+      "portionName": "250 g Becher",
+      "unit": "g",
+      "gramsPerPortion": 250,
+      "kcal100": 63,
+      "protein100": 11,
+      "carbs100": 3.6,
+      "fat100": 0.2,
+      "fiber100": 0,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "skyr-vanille",
+      "name": "Skyr Vanille",
+      "aliases": [
+        "Skyr Vanille"
+      ],
+      "category": "Milchprodukte",
+      "portionName": "250 g Becher",
+      "unit": "g",
+      "gramsPerPortion": 250,
+      "kcal100": 82,
+      "protein100": 9.5,
+      "carbs100": 8.4,
+      "fat100": 0.3,
+      "fiber100": 0,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "skyr-erdbeere",
+      "name": "Skyr Erdbeere",
+      "aliases": [
+        "Skyr Erdbeere"
+      ],
+      "category": "Milchprodukte",
+      "portionName": "250 g Becher",
+      "unit": "g",
+      "gramsPerPortion": 250,
+      "kcal100": 80,
+      "protein100": 9.2,
+      "carbs100": 8.1,
+      "fat100": 0.3,
+      "fiber100": 0.4,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "magerquark",
+      "name": "Magerquark",
+      "aliases": [
+        "Quark mager"
+      ],
+      "category": "Milchprodukte",
+      "portionName": "250 g Becher",
+      "unit": "g",
+      "gramsPerPortion": 250,
+      "kcal100": 67,
+      "protein100": 12.4,
+      "carbs100": 4,
+      "fat100": 0.2,
+      "fiber100": 0,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "koerniger-frischkaese",
+      "name": "Körniger Frischkäse",
+      "aliases": [
+        "Koerniger Frischkaese"
+      ],
+      "category": "Milchprodukte",
+      "portionName": "200 g Becher",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 72,
+      "protein100": 12.4,
+      "carbs100": 2.7,
+      "fat100": 1,
+      "fiber100": 0,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "proteinpudding-schoko",
+      "name": "Proteinpudding Schoko",
+      "aliases": [
+        "Protein Pudding Schoko"
+      ],
+      "category": "Milchprodukte",
+      "portionName": "200 g Becher",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 88,
+      "protein100": 10,
+      "carbs100": 8.5,
+      "fat100": 1.2,
+      "fiber100": 0.4,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "proteinpudding-vanille",
+      "name": "Proteinpudding Vanille",
+      "aliases": [
+        "Protein Pudding Vanille"
+      ],
+      "category": "Milchprodukte",
+      "portionName": "200 g Becher",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 85,
+      "protein100": 10,
+      "carbs100": 8.2,
+      "fat100": 1.1,
+      "fiber100": 0.3,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "hp-joghurt",
+      "name": "High Protein Joghurt",
+      "aliases": [
+        "Protein Joghurt"
+      ],
+      "category": "Milchprodukte",
+      "portionName": "200 g Becher",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 72,
+      "protein100": 10,
+      "carbs100": 4.8,
+      "fat100": 1.4,
+      "fiber100": 0,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "griechisch-light",
+      "name": "Griechischer Joghurt Light",
+      "aliases": [
+        "Greek Yogurt Light"
+      ],
+      "category": "Milchprodukte",
+      "portionName": "150 g Becher",
+      "unit": "g",
+      "gramsPerPortion": 150,
+      "kcal100": 57,
+      "protein100": 9.2,
+      "carbs100": 3.2,
+      "fat100": 0.7,
+      "fiber100": 0,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "obst-birne",
+      "name": "Birne",
+      "aliases": [
+        "Birnen"
+      ],
+      "category": "Obst",
+      "portionName": "1 Stück",
+      "unit": "g",
+      "gramsPerPortion": 150,
+      "kcal100": 57,
+      "protein100": 0.4,
+      "carbs100": 15.2,
+      "fat100": 0.1,
+      "fiber100": 3.1,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "obst-kiwi",
+      "name": "Kiwi",
+      "aliases": [
+        "Kiwis"
+      ],
+      "category": "Obst",
+      "portionName": "1 Stück",
+      "unit": "g",
+      "gramsPerPortion": 75,
+      "kcal100": 61,
+      "protein100": 1.1,
+      "carbs100": 14.7,
+      "fat100": 0.5,
+      "fiber100": 3,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "obst-heidelbeeren",
+      "name": "Heidelbeeren",
+      "aliases": [
+        "Blaubeeren"
+      ],
+      "category": "Obst",
+      "portionName": "1 Schale",
+      "unit": "g",
+      "gramsPerPortion": 100,
+      "kcal100": 57,
+      "protein100": 0.7,
+      "carbs100": 14.5,
+      "fat100": 0.3,
+      "fiber100": 2.4,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "obst-himbeeren",
+      "name": "Himbeeren",
+      "aliases": [],
+      "category": "Obst",
+      "portionName": "1 Schale",
+      "unit": "g",
+      "gramsPerPortion": 100,
+      "kcal100": 52,
+      "protein100": 1.2,
+      "carbs100": 11.9,
+      "fat100": 0.7,
+      "fiber100": 6.5,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "obst-erdbeeren",
+      "name": "Erdbeeren",
+      "aliases": [],
+      "category": "Obst",
+      "portionName": "1 Schale",
+      "unit": "g",
+      "gramsPerPortion": 150,
+      "kcal100": 32,
+      "protein100": 0.7,
+      "carbs100": 7.7,
+      "fat100": 0.3,
+      "fiber100": 2,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "obst-weintrauben",
+      "name": "Weintrauben",
+      "aliases": [
+        "Trauben"
+      ],
+      "category": "Obst",
+      "portionName": "1 Traube",
+      "unit": "g",
+      "gramsPerPortion": 150,
+      "kcal100": 69,
+      "protein100": 0.7,
+      "carbs100": 18.1,
+      "fat100": 0.2,
+      "fiber100": 0.9,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "tm-porridge",
+      "name": "Selbstgemachtes Porridge",
+      "aliases": [
+        "Porridge natur"
+      ],
+      "category": "Getreide",
+      "portionName": "200 g fertig",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 130,
+      "protein100": 4,
+      "carbs100": 22,
+      "fat100": 3,
+      "fiber100": 2.6,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "overnight-oats",
+      "name": "Overnight Oats",
+      "aliases": [
+        "Overnight Oats"
+      ],
+      "category": "Getreide",
+      "portionName": "200 g",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 152,
+      "protein100": 5.2,
+      "carbs100": 24,
+      "fat100": 3.6,
+      "fiber100": 3.1,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "suesskartoffelpommes",
+      "name": "Süßkartoffelpommes",
+      "aliases": [
+        "Suesskartoffelpommes",
+        "Ofen Süßkartoffel"
+      ],
+      "category": "Kartoffeln",
+      "portionName": "150 g",
+      "unit": "g",
+      "gramsPerPortion": 150,
+      "kcal100": 150,
+      "protein100": 1.8,
+      "carbs100": 28,
+      "fat100": 3.3,
+      "fiber100": 4.2,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "ofenkartoffeln",
+      "name": "Ofenkartoffeln",
+      "aliases": [
+        "Ofenkartoffel"
+      ],
+      "category": "Kartoffeln",
+      "portionName": "200 g",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 93,
+      "protein100": 2.1,
+      "carbs100": 21,
+      "fat100": 0.2,
+      "fiber100": 2.1,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "basmatireis",
+      "name": "Basmatireis gekocht",
+      "aliases": [
+        "Basmati"
+      ],
+      "category": "Reis",
+      "portionName": "1 Teller",
+      "unit": "g",
+      "gramsPerPortion": 180,
+      "kcal100": 121,
+      "protein100": 2.7,
+      "carbs100": 25.2,
+      "fat100": 0.4,
+      "fiber100": 0.4,
+      "diet": "vegan",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "haehnchen-gemuese",
+      "name": "Hähnchen mit Gemüse",
+      "aliases": [
+        "Haehnchen Gemuese"
+      ],
+      "category": "deutsche Restaurantgerichte",
+      "portionName": "1 Teller",
+      "unit": "g",
+      "gramsPerPortion": 350,
+      "kcal100": 118,
+      "protein100": 14,
+      "carbs100": 6.5,
+      "fat100": 4.2,
+      "fiber100": 1.8,
+      "diet": "normal",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "salat-thunfisch",
+      "name": "Salat mit Thunfisch",
+      "aliases": [
+        "Thunfischsalat"
+      ],
+      "category": "Salate",
+      "portionName": "1 Schale",
+      "unit": "g",
+      "gramsPerPortion": 350,
+      "kcal100": 92,
+      "protein100": 9.8,
+      "carbs100": 3.4,
+      "fat100": 4.6,
+      "fiber100": 1.4,
+      "diet": "normal",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "ruehrei",
+      "name": "Rührei",
+      "aliases": [
+        "Ruehrei"
+      ],
+      "category": "Eier",
+      "portionName": "2 Eier",
+      "unit": "g",
+      "gramsPerPortion": 120,
+      "kcal100": 154,
+      "protein100": 12.6,
+      "carbs100": 1.1,
+      "fat100": 10.6,
+      "fiber100": 0,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "omelett",
+      "name": "Omelett",
+      "aliases": [
+        "Omelette"
+      ],
+      "category": "Eier",
+      "portionName": "2 Eier",
+      "unit": "g",
+      "gramsPerPortion": 120,
+      "kcal100": 154,
+      "protein100": 12.6,
+      "carbs100": 1.1,
+      "fat100": 10.6,
+      "fiber100": 0,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "proteinshake-standard",
+      "name": "Proteinshake Standard",
+      "aliases": [
+        "Proteinshake",
+        "Eiweissshake"
+      ],
+      "category": "eiweißreiche Lebensmittel",
+      "portionName": "1 Shake",
+      "unit": "g",
+      "gramsPerPortion": 300,
+      "kcal100": 47,
+      "protein100": 8,
+      "carbs100": 2.2,
+      "fat100": 0.8,
+      "fiber100": 0.2,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "eiweissriegel",
+      "name": "Eiweißriegel",
+      "aliases": [
+        "Proteinriegel"
+      ],
+      "category": "eiweißreiche Lebensmittel",
+      "portionName": "1 Riegel",
+      "unit": "g",
+      "gramsPerPortion": 60,
+      "kcal100": 380,
+      "protein100": 32,
+      "carbs100": 32,
+      "fat100": 12,
+      "fiber100": 4.5,
+      "diet": "vegetarisch",
+      "source": "Typwert Tiefkühl/Handelsware DE, Schätzwert. Marke und Saison schwanken.",
+      "estimate": true
+    },
+    {
+      "id": "tm-porridge-apfel",
+      "name": "Porridge mit Apfel (Thermomix)",
+      "aliases": [
+        "Porridge",
+        "Poridge",
+        "Haferbrei",
+        "Haferbrei Apfel",
+        "Porridge Apfel",
+        "selbstgemachtes Porridge",
+        "Thermomix Porridge"
+      ],
+      "category": "Getreide",
+      "portionName": "200 g fertig",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 140,
+      "protein100": 4.2,
+      "carbs100": 24,
+      "fat100": 3.2,
+      "fiber100": 2.8,
+      "diet": "vegetarisch",
+      "source": "Hausrezept Thermomix, 200 g = 280 kcal.",
+      "estimate": true
+    },
+    {
+      "id": "tm-apfelmus",
+      "name": "Apfelmus (Thermomix)",
+      "aliases": [
+        "Apfelmus Thermomix",
+        "Apfelkompott"
+      ],
+      "category": "Obst",
+      "portionName": "1 Schale",
+      "unit": "g",
+      "gramsPerPortion": 150,
+      "kcal100": 68,
+      "protein100": 0.3,
+      "carbs100": 16,
+      "fat100": 0.2,
+      "fiber100": 1.8,
+      "diet": "vegan",
+      "source": "Schätzwert ungezuckertes Apfelmus.",
+      "estimate": true
+    },
+    {
+      "id": "vegan-fischstaebchen",
+      "name": "Vegane Fischstäbchen",
+      "aliases": [
+        "vegane Fischstaebchen",
+        "Fischstaebchen vegan"
+      ],
+      "category": "vegane Produkte",
+      "portionName": "200 g",
+      "unit": "g",
+      "gramsPerPortion": 200,
+      "kcal100": 232,
+      "protein100": 4.5,
+      "carbs100": 24,
+      "fat100": 12,
+      "fiber100": 3,
+      "diet": "vegan",
+      "source": "Typwert Panade.",
+      "estimate": true
+    },
+    {
+      "id": "salat-haehnchen-alltag",
+      "name": "Salat mit Hähnchen",
+      "aliases": [
+        "Haehnchensalat",
+        "Salat Hahnchen 450g"
+      ],
+      "category": "Salate",
+      "portionName": "450 g Schale",
+      "unit": "g",
+      "gramsPerPortion": 450,
+      "kcal100": 98,
+      "protein100": 11,
+      "carbs100": 3.2,
+      "fat100": 4.4,
+      "fiber100": 1.2,
+      "diet": "normal",
+      "source": "Schätzwert gemischter Salat mit Hähnchen, ohne extra Mayo.",
+      "estimate": true
+    }
+  ]
+}
