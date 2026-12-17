@@ -1,4 +1,4 @@
-const CACHE = "kurs90-pwa-v28";
+const CACHE = "kurs90-pwa-v29";
 const SHELL = [
   "./KURS-90-NEU.html",
   "./foods-extra.json",
@@ -66,7 +66,7 @@ self.addEventListener("fetch", (event) => {
   if (!shouldHandle(req)) return;
   if (isHtmlRequest(req.url)) {
     event.respondWith(
-      fetch(req).then((res) => {
+      fetch(req, { cache: "no-store" }).then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
           caches.open(CACHE).then((cache) => cache.put(req, copy));
