@@ -850,6 +850,11 @@
         </div>
         <p class="lock-err" id="lockErr"></p>
         <button class="btn gold" type="submit" id="btnLockGo">Öffnen</button>
+        <button class="btn" type="button" id="btnLockForgot" style="margin-top:10px">Kennwort vergessen?</button>
+        <div id="lockForgotBox" hidden>
+          <p class="muted">Das Kennwort wird entfernt. Deine Daten bleiben alle erhalten. Danach legst du einfach ein neues Kennwort fest. Es gilt dann auch auf deinen anderen Geräten.</p>
+          <button class="btn gold" type="button" id="btnLockForgotYes">Ja, Kennwort zurücksetzen</button>
+        </div>
       </form>
     </div>
   </div>
@@ -9593,6 +9598,8 @@
         ? "Wähle ein Kennwort mit mindestens 4 Zeichen. Danach wird es bei jedem Öffnen abgefragt."
         : "Bitte Kennwort eingeben, um Mein Plan zu öffnen.";
       if (btn) btn.textContent = needSet ? "Kennwort speichern und öffnen" : "Öffnen";
+      if ($("btnLockForgot")) $("btnLockForgot").hidden = needSet;
+      if ($("lockForgotBox")) $("lockForgotBox").hidden = true;
       setTimeout(function () {
         var el = $(needSet ? "lockPw1" : "lockPw");
         if (el) el.focus();
@@ -9636,6 +9643,18 @@
     }
     function bootLock() {
       lockApp();
+      if ($("btnLockForgot")) {
+        $("btnLockForgot").addEventListener("click", function () {
+          if ($("lockForgotBox")) $("lockForgotBox").hidden = false;
+        });
+      }
+      if ($("btnLockForgotYes")) {
+        $("btnLockForgotYes").addEventListener("click", function () {
+          state.lock = null;
+          save(state);
+          paintLockGate();
+        });
+      }
       if ($("lockForm")) {
         $("lockForm").addEventListener("submit", function (e) {
           e.preventDefault();
