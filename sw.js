@@ -1,4 +1,4 @@
-const CACHE = "kurs90-pwa-v29";
+const CACHE = "kurs90-pwa-v30";
 const SHELL = [
   "./KURS-90-NEU.html",
   "./foods-extra.json",

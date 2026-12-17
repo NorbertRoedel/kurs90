@@ -8784,11 +8784,22 @@
           throw popupErr;
         }
       } catch (e) {
+        if (e && e.errorCode === "interaction_in_progress" && !graphConnect._retried) {
+          graphConnect._retried = true;
+          [window.sessionStorage, window.localStorage].forEach(function (st) {
+            try {
+              Object.keys(st).forEach(function (k) { if (/interaction\.status|interaction_status|request\.params|\.request\.state/i.test(k)) st.removeItem(k); });
+            } catch (x) {}
+          });
+          try { return await graphConnect(); } finally { graphConnect._retried = false; }
+        }
         if (e && (e.name === "BrowserAuthError" || e.errorCode === "user_cancelled")) {
-          setSyncStatus("auth", "Anmeldung abgebrochen. Lokaler Stand bleibt erhalten.");
+          setSyncStatus("auth", "Anmeldung nicht gestartet (" + (e.errorCode || "Fehler") + "). Bitte KURS 90 schließen, neu öffnen und noch einmal tippen.");
+          toast("Microsoft-Anmeldung hat nicht geklappt");
           return;
         }
         setSyncStatus("err", graphErrorText(e));
+        toast("Microsoft-Anmeldung hat nicht geklappt");
       }
     }
     async function graphDisconnect() {
