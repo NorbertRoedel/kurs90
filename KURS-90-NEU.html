@@ -5322,6 +5322,7 @@
       ["vegane fischstaebchen", "vegan-fischstaebchen"],
       ["fischstaebchen vegan", "vegan-fischstaebchen"],
       ["salat", "salat-kopf"],
+      ["spaetzle", "nudel-weiss"],
       ["tapas", "tapas-oliven"],
       ["more protein", "more-ms-generic"],
       ["more shake", "more-ms-generic"],
@@ -5643,10 +5644,35 @@
       if (small || vague) guess = true;
       return { amount, unit, guess, small, vague };
     }
+    /* übliche Portion (g) und Gewicht je Stück, wenn keine Menge angegeben ist (2026-12-17) */
+    const PARSE_PORTIONS = [
+      [/krokett/, 150, 25], [/kloss|kloess|knoedel/, 240, 120], [/spaetzle/, 200, 0], [/pueree|kartoffelbrei/, 200, 0],
+      [/bratkartoffel|salzkartoffel|kartoffeln gekocht|pellkartoffel/, 200, 0], [/kartoffelsalat|nudelsalat/, 200, 0],
+      [/pommes|frites/, 150, 0], [/reis\b|reis,|nudeln|teigwaren|spaghetti/, 200, 0],
+      [/spiegelei|ruehrei/, 60, 60], [/huehnerei|\bei\b/, 60, 60], [/frikadelle|bulette/, 100, 100],
+      [/rostbratwurst|bratwurst|currywurst/, 150, 120], [/wiener wuerstchen|wuerstchen/, 100, 50],
+      [/leberkaese|fleischkaese/, 120, 120], [/fischstaebchen/, 150, 30], [/muesli/, 60, 0], [/senf|ketchup|mayonnaise|remoulade/, 15, 15],
+      [/schnitzel|kotelett|steak|(?<!ge)braten|kasseler|rinderroulade|roulade|haehnchenbrust|putenbrust|brustfilet/, 150, 150], [/lachs|fisch|filet/, 150, 150], [/gulasch|eintopf|chili/, 350, 0], [/suppe/, 300, 0],
+      [/auflauf|lasagne/, 350, 0], [/pizza/, 350, 350], [/rotkohl|gruenkohl|sauerkraut|spinat|erbsen|moehren|karotten|bohnen|brokkoli|blumenkohl|rosenkohl|gemuese/, 150, 0],
+      [/salat/, 100, 0], [/sauce|sosse/, 60, 0], [/speck/, 30, 10], [/pinkel/, 120, 120], [/broetchen|semmel/, 60, 60], [/brot\b|brot,/, 50, 50]
+    ];
+    function parsePortionHint(food, term) {
+      const hay = foldFood((food && food.name || "") + " " + (term || ""));
+      for (let i = 0; i < PARSE_PORTIONS.length; i++) {
+        if (PARSE_PORTIONS[i][0].test(hay)) return { portion: PARSE_PORTIONS[i][1], piece: PARSE_PORTIONS[i][2] };
+      }
+      return null;
+    }
     function fillParseQty(row, food) {
       let amount = row.amount;
       let unit = row.unit;
       let guess = row.guess;
+      const generic = food && (food.bls || food.heuristic || String(food.id || "").indexOf("off-") === 0);
+      const hint = generic && !row.small ? parsePortionHint(food, row.term) : null;
+      if (hint) {
+        if (amount == null) { amount = hint.portion; unit = (food.unit === "ml") ? "ml" : "g"; guess = true; }
+        else if (unit === "stuck" || !unit) { amount = Math.round(amount * (hint.piece || hint.portion)); unit = (food.unit === "ml") ? "ml" : "g"; }
+      }
       if (row.small) {
         if ((food.unit || "g") === "ml" || /getraenk|kaffee|milch|bier|wein/i.test(food.category + food.id)) {
           amount = 30; unit = "ml";
@@ -5732,19 +5758,90 @@
       return "";
     }
     // Bester Treffer in der deutschen Datenbank. strict: Name muss mit dem Begriff beginnen.
+    /* Häufige Gerichte und Beilagen (Mehrzahl, Umgangssprache) → Suchbegriff in der deutschen Datenbank (2026-12-17) */
+    const PARSE_NORMAL = [
+      [/^(kartoffel)?krokett(e|en)$/, "kartoffelkroketten"],
+      [/^(kartoffel)?(kloss|kloesse|kloessen|kloesschen)$/, "kartoffelkloesse"],
+      [/^(semmel)?knoedel(n)?$/, "semmelknoedel"],
+      [/^muesli$|^musli$/, "mueslimischung trockenfruechten ungesuesst"],
+      [/^kass?e?ler$/, "kasseler"],
+      [/^(wiener)?wuerstchen$|^wienerle$|^wiener$/, "wiener wuerstchen"],
+      [/^bratwu?rst(e|en)?$|^rostbratwurst$/, "rostbratwurst"],
+      [/^speck$|^bacon$/, "fruehstuecksspeck"],
+      [/^pinkel$/, "pinkel"],
+      [/^(kartoffel)?pueree$|^kartoffelbrei$|^stampf(kartoffeln)?$/, "kartoffelpueree mit milch"],
+      [/^rotkohl$|^rotkraut$|^blaukraut$/, "rotkohl mit apfel"],
+      [/^gruenkohl$/, "gruenkohl"],
+      [/^schnitzel$|^schweineschnitzel$/, "schweineschnitzel natur"],
+      [/^(wiener|paniertes?) ?schnitzel$/, "schweineschnitzel paniert"],
+      [/^frikadell(e|en)$|^bulett(e|en)$|^fleischpflanzerl$|^fleischkuechle$/, "frikadellen aus schweinefleisch"],
+      [/^spiegelei(er)?$/, "spiegelei gebraten"],
+      [/^leberkaese$|^fleischkaese$/, "leberkaese"],
+      [/^bratkartoffel(n)?$/, "bratkartoffeln aus pellkartoffeln"],
+      [/^salzkartoffel(n)?$|^pellkartoffel(n)?$/, "kartoffeln gekocht"],
+      [/^fischstaebchen$/, "fischstaebchen gebraten"],
+      [/^pizza salami$|^salamipizza$/, "pizza salame"]
+    ];
+    function parseNormalQuery(term) {
+      const t = String(term || "").trim();
+      for (let i = 0; i < PARSE_NORMAL.length; i++) {
+        if (PARSE_NORMAL[i][0].test(t)) return PARSE_NORMAL[i][1];
+      }
+      return parseCompoundQuery(t);
+    }
+    const PARSE_COOK_VEG = /rotkohl|gruenkohl|rosenkohl|sauerkraut|spinat|bohnen|erbsen|kohlrabi|blumenkohl|wirsing|weisskohl|kartoffel|nudel|reis|linsen/;
+    // Bewertung: zubereitete Speisen vor Pulver, Trockenprodukt, Konserve und (bei Fleisch/Beilagen) roh
+    function parseBlsScore(food, idx, q, cook) {
+      const bf = foldFood(food.name);
+      const code = String(food.id || "").slice(4);
+      let sc = 1000 - idx * 12;
+      if (/pulver|instant|trockenprodukt|getrocknet|teig\b|beikost|saeugling/.test(bf) && !/pulver|instant|trocken|teig/.test(q)) sc -= 700;
+      if (/konserve|tiefgefroren/.test(bf) && !/konserve|tiefgefroren|tk\b/.test(q)) sc -= 150;
+      if (/\broh\b/.test(bf) && !/\broh\b/.test(q) && (/^[UVTEKH]/.test(code) || PARSE_COOK_VEG.test(q))) sc -= 300;
+      if (cook && bf.indexOf(cook) >= 0) sc += 200;
+      return sc;
+    }
     function parseBlsPick(term, prep, strict) {
       if (!blsRows.length || !term) return null;
-      const comp = parseCompoundQuery(term);
+      const comp = parseNormalQuery(term);
       const q = comp || term;
       const cook = parseCookPrep(prep);
       const tries = cook ? [q + " " + cook, q] : [q];
+      const words = q.split(/\s+/).filter(function (w) { return w && !FOOD_STOP[w]; });
       for (let i = 0; i < tries.length; i++) {
-        const b = searchBls(tries[i], "", "", 1)[0];
-        if (!b) continue;
-        const bf = foldFood(b.name);
-        if (comp || !strict || bf === q || bf.indexOf(q + " ") === 0 || bf.indexOf(q + ",") === 0 || bf.indexOf(q + " (") === 0) {
-          return rememberOffFood(b);
-        }
+        const list = searchBls(tries[i], "", "", 25).filter(function (b) {
+          if (comp || !strict) return true;
+          const bf = foldFood(b.name);
+          if (bf === q || bf.indexOf(q + " ") === 0 || bf.indexOf(q + ",") === 0 || bf.indexOf(q + " (") === 0) return true;
+          return words.length > 1 && bf.indexOf(words[0]) === 0 && words.every(function (w) { return bf.indexOf(w) >= 0; });
+        });
+        if (!list.length) continue;
+        let best = null, bestSc = -1e9;
+        list.forEach(function (b, idx) {
+          const sc = parseBlsScore(b, idx, q, cook);
+          if (sc > bestSc) { bestSc = sc; best = b; }
+        });
+        return rememberOffFood(best);
+      }
+      return null;
+    }
+    // Mehrzahl → Einzahl („Kroketten“ → „Krokette“, „Würstchen“ bleibt)
+    function parseSingulars(term) {
+      if (!term || term.indexOf(" ") >= 0 || term.length < 5) return [];
+      const out = [];
+      [/en$/, /n$/, /e$/, /s$/, /er$/].forEach(function (re) {
+        if (re.test(term)) { const v = term.replace(re, ""); if (v.length >= 4 && out.indexOf(v) < 0) out.push(v); }
+      });
+      return out;
+    }
+    // Zusammengesetzte Wörter: „Zwiebelschnitzel“ → wie „Schnitzel“ (das letzte Wortteil bestimmt das Gericht)
+    function parseCompoundHead(word, prep, phrases) {
+      if (!word || word.indexOf(" ") >= 0 || word.length < 8) return null;
+      for (let i = 3; i <= word.length - 5; i++) {
+        const head = word.slice(i);
+        if (parseSkipWord(head)) continue;
+        const hit = parseWholeTerm(head, prep, phrases, true);
+        if (hit && hit.food && !hit.food.heuristic) return hit;
       }
       return null;
     }
@@ -5846,7 +5943,7 @@
       return b && foldFood(b.name).indexOf(cook) >= 0 ? b : food;
     }
     // Gesamter Begriff sicher bekannt?
-    function parseWholeTerm(term, prep, phrases) {
+    function parseWholeTerm(term, prep, phrases, noRetry) {
       if (!term || term.length < 2) return null;
       const mem = memoryFoodByName(term);
       if (mem) return { food: mem, everyday: !!mem.everyday };
@@ -5854,9 +5951,14 @@
       let own = null, ownScore = 0;
       (state.foodsCustom || []).forEach(function (f) {
         const sc = scoreFoodGuess(term, f);
-        if (sc >= 70 && sc > ownScore) { ownScore = sc; own = f; }
+        // nur ganze Wörter: „Pute“ ist nicht „Putenschinken“
+        if (sc >= 70 && sc > ownScore && (sc >= 90 || parseWholeWord(foldFood(f.name), term))) { ownScore = sc; own = f; }
       });
       if (own) return { food: parsePrepVariant(own, term, prep), everyday: false };
+      if (parseNormalQuery(term) && !parseCompoundQuery(term)) {
+        const nb = parseBlsPick(term, prep, true);
+        if (nb) return { food: nb, everyday: false, fromBls: true };
+      }
       const exact = phrases.find(function (p) { return p.phrase === term; });
       if (exact) {
         const ev = everydayFoodByName(term);
@@ -5875,6 +5977,13 @@
       if (local) return { food: parsePrepVariant(local, term, prep), everyday: !!local.everyday };
       const bls = parseBlsPick(term, prep, true);
       if (bls) return { food: bls, everyday: false, fromBls: true };
+      if (!noRetry) {
+        const sing = parseSingulars(term);
+        for (let i = 0; i < sing.length; i++) {
+          const hit = parseWholeTerm(sing[i], prep, phrases, true);
+          if (hit) return hit;
+        }
+      }
       return null;
     }
     function parseMealText(text) {
@@ -5988,6 +6097,16 @@
           r.estimate = true;
           r.ask = true;
           return;
+        }
+        if (words.length === 1) {
+          const head = parseCompoundHead(words[0], part.prep, phrases);
+          if (head) {
+            const r = pushHit(head.food, takeQty(), { term: joined, prep: part.prep, everyday: head.everyday });
+            r.note = "„" + rawName + "“ ähnlich wie „" + head.food.name + "“ – bitte prüfen, sonst unten ändern";
+            r.estimate = true;
+            r.ask = true;
+            return;
+          }
         }
         const known = guessKnownFood(rawName);
         const food = known || syntheticEstimateFood(rawName);
@@ -6334,7 +6453,11 @@
         if (q.length < 3) continue;
         try {
           const hits = await searchOpenFoodFacts(q);
-          const best = hits[0];
+          const qw = foldFood(q).split(/\s+/).filter(function (w) { return w.length >= 3 && !FOOD_STOP[w] && !PARSE_PREP_RE.test(w); });
+          const best = hits.find(function (h) {
+            const hn = foldFood(h.name || "");
+            return qw.length && qw.every(function (w) { return hn.indexOf(w) >= 0; }) && !/\bmenue\b|fertiggericht|\bmenu\b/.test(hn);
+          });
           if (!best) continue;
           const qty = {
             amount: row.amount,
