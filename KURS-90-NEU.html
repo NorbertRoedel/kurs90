@@ -406,6 +406,11 @@
     .coach-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 8px; }
     .coach-tabs .btn.active { background: var(--sage); color: #fff; border-color: var(--sage); font-weight: 650; }
     .coach-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .scan-btn { margin-top: 8px; width: 100%; }
+    .scan-box { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid currentColor; border-radius: 16px; }
+    .scan-box.hidden { display: none; }
+    .scan-box video { width: 100%; max-height: 300px; object-fit: cover; border-radius: 12px; background: #000; }
+    .scan-box input { font-size: 16px; }
     .coach-hits { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow: auto; }
     .coach-hit {
       width: 100%; text-align: left; min-height: 52px; padding: 12px 14px;
@@ -1229,6 +1234,7 @@
       <p class="section-kicker">Coaches</p>
       <h2>Tagesprotokoll</h2>
       <p class="muted">Zuerst eine Mahlzeitenart wählen, dann eine komplette Mahlzeit aus deinem Plan. Einzelne Lebensmittel und Freitext bleiben unter „Eigenes Essen“. Aktivitätskalorien ändern das Budget nicht.</p>
+      <button class="btn gold scan-btn" type="button" id="btnScanTop" style="margin:0 0 14px">Packung scannen (Strichcode)</button>
       <div class="repeat-box hidden" id="repeatBox">
         <p class="section-kicker">Schnell eintragen – wie zuletzt</p>
         <div class="repeat-btns" id="repeatBtns"></div>
@@ -1320,9 +1326,21 @@
         <div class="full">
           <label for="coachQuery">Lebensmittel suchen</label>
           <input id="coachQuery" type="search" autocomplete="off" placeholder="z. B. Frosta, Salatmix, vegane Fischstäbchen…" />
+          <button class="btn gold scan-btn" type="button" id="btnScan">Strichcode scannen</button>
           <p class="muted" id="coachOffHint" style="margin:6px 0 0">Oben deine Favoriten. Dann suchen — lokal zuerst, danach Online.</p>
         </div>
         <div class="coach-hits" id="coachHits"></div>
+        <div class="scan-box hidden" id="scanBox" role="dialog" aria-label="Strichcode scannen">
+          <p class="section-kicker">Strichcode scannen</p>
+          <video id="scanVideo" playsinline muted></video>
+          <p class="muted" id="scanStatus">Kamera wird gestartet …</p>
+          <label for="scanCode">Oder Nummer unter dem Strichcode eintippen</label>
+          <input id="scanCode" type="text" inputmode="numeric" autocomplete="off" placeholder="z. B. 4008400401621" />
+          <div class="backup-actions">
+            <button class="btn gold" type="button" id="scanFind">Nummer suchen</button>
+            <button class="btn" type="button" id="scanClose">Schließen</button>
+          </div>
+        </div>
         <p class="coach-picked muted" id="coachPicked">Noch kein Lebensmittel gewählt. In der Liste tippen oder oben in der Datenbank „In den Coach“ nutzen.</p>
         <div>
           <label for="coachAmount">Menge</label>
@@ -4130,7 +4148,114 @@
       renderCoachHits();
       toast("Eigenes Lebensmittel entfernt");
     }
+    /* ---- Strichcode-Scanner (Kamera + Open Food Facts) ---- */
+    let scanStream = null;
+    let scanTimer = null;
+    let scanBusy = false;
+    function scanStatus(t) { if ($("scanStatus")) $("scanStatus").textContent = t; }
+    function stopScanCamera() {
+      if (scanTimer) { clearTimeout(scanTimer); scanTimer = null; }
+      if (scanStream) { scanStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); scanStream = null; }
+      const v = $("scanVideo");
+      if (v) { v.srcObject = null; v.classList.add("hidden"); }
+    }
+    function closeScan() {
+      stopScanCamera();
+      scanBusy = false;
+      if ($("scanBox")) $("scanBox").classList.add("hidden");
+    }
+    async function lookupBarcode(code) {
+      const clean = String(code || "").replace(/\D/g, "");
+      if (clean.length < 8) { scanStatus("Die Nummer ist zu kurz. Bitte alle Ziffern unter dem Strichcode eintippen."); return; }
+      if (!navigator.onLine) { scanStatus("Kein Internet. Bitte später noch einmal versuchen."); return; }
+      scanBusy = true;
+      stopScanCamera();
+      scanStatus("Suche Produkt " + clean + " …");
+      const urls = [
+        "https://world.openfoodfacts.org/api/v2/product/" + clean + ".json",
+        "https://de.openfoodfacts.org/api/v2/product/" + clean + ".json"
+      ];
+      let food = null;
+      for (let i = 0; i < urls.length && !food; i++) {
+        try {
+          const data = await offFetchJson(urls[i]);
+          if (data && data.product && (data.status === 1 || data.status === "success" || data.product.product_name || data.product.product_name_de)) {
+            const p = Object.assign({ code: clean }, data.product);
+            food = offToFood(p);
+            if (!food && (p.product_name_de || p.product_name)) {
+              scanBusy = false;
+              scanStatus("Gefunden: " + (p.product_name_de || p.product_name) + ". Leider ohne Kalorienangabe. Bitte unter „Lebensmittel suchen“ eintippen.");
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+      scanBusy = false;
+      if (!food) {
+        scanStatus("Produkt " + clean + " ist nicht in der Datenbank. Bitte den Namen oben unter „Lebensmittel suchen“ eintippen.");
+        return;
+      }
+      closeScan();
+      pickFoodForCoach(food);
+    }
+    async function openScan() {
+      const box = $("scanBox");
+      if (!box) return;
+      box.classList.remove("hidden");
+      $("scanCode").value = "";
+      scanBusy = false;
+      const v = $("scanVideo");
+      v.classList.add("hidden");
+      if (!("BarcodeDetector" in window) || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        scanStatus("Die Kamera kann hier keine Strichcodes lesen. Tipp die Nummer unter dem Strichcode ein.");
+        return;
+      }
+      let detector;
+      try {
+        detector = new window.BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e"] });
+      } catch (e) {
+        scanStatus("Die Kamera kann hier keine Strichcodes lesen. Tipp die Nummer unter dem Strichcode ein.");
+        return;
+      }
+      try {
+        scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+      } catch (e) {
+        scanStatus("Kein Zugriff auf die Kamera. Bitte „Zulassen“ tippen oder die Nummer eintippen.");
+        return;
+      }
+      v.srcObject = scanStream;
+      v.classList.remove("hidden");
+      try { await v.play(); } catch (e) {}
+      scanStatus("Halte den Strichcode der Packung ruhig vor die Kamera.");
+      const tick = async function () {
+        if (!scanStream || scanBusy) return;
+        try {
+          const codes = await detector.detect(v);
+          if (codes && codes.length && codes[0].rawValue) {
+            if (navigator.vibrate) { try { navigator.vibrate(80); } catch (e) {} }
+            lookupBarcode(codes[0].rawValue);
+            return;
+          }
+        } catch (e) {}
+        scanTimer = setTimeout(tick, 250);
+      };
+      tick();
+    }
+    function initScanModule() {
+      if (!$("btnScan")) return;
+      $("btnScan").addEventListener("click", openScan);
+      if ($("btnScanTop")) $("btnScanTop").addEventListener("click", function () {
+        if ($("coachCustom")) $("coachCustom").open = true;
+        openScan();
+        setTimeout(function () { if ($("scanBox")) $("scanBox").scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
+      });
+      $("scanClose").addEventListener("click", closeScan);
+      $("scanFind").addEventListener("click", function () { lookupBarcode($("scanCode").value); });
+      $("scanCode").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); lookupBarcode($("scanCode").value); } });
+      document.addEventListener("visibilitychange", function () { if (document.hidden) closeScan(); });
+    }
     function initFoodsModule() {
+      initScanModule();
       if (!Array.isArray(state.foodsCustom)) state.foodsCustom = [];
       fillFoodSelects();
       renderMyFoods();
