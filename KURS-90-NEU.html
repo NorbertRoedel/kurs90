@@ -453,6 +453,9 @@
     .parse-item.warn { border-color: rgba(212,162,74,0.45); }
     .parse-item.miss { border-color: rgba(196,92,74,0.45); }
     .parse-swap { margin-top: 8px; }
+    .parse-alt { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 8px; font-size: 14px; }
+    .parse-chip { padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+    .parse-chip:hover, .parse-chip:focus { border-color: var(--sage-2); }
     .parse-ask { margin: 0 0 6px; color: #e0b15c; font-weight: 600; }
     .parse-swapbox { margin-top: 8px; }
     .parse-swaplist { display: grid; gap: 6px; margin-top: 6px; }
@@ -874,7 +877,7 @@
       <div>
         <p class="brand-kicker" id="brandKicker">Heute</p>
         <h1>KURS 90</h1>
-        <p class="brand-sub">KURS-90-NEU.html</p>
+        <p class="brand-sub">Version 22.12.2026</p>
       </div>
     </header>
 
@@ -5331,6 +5334,24 @@
       ["milkyccino", "more-mc-generic"]
     ];
     const EVERYDAY_ESTIMATES = [
+      { id: "everyday-brot", name: "Brot (1 Scheibe)", phrases: ["brot", "scheibe brot", "mischbrot", "graubrot", "bauernbrot", "roggenbrot", "brotscheibe"], grams: 50, kcal: 120 },
+      { id: "everyday-wurst", name: "Wurst/Aufschnitt (1 Scheibe)", phrases: ["wurst", "aufschnitt", "wurstaufschnitt", "fleischwurst", "lyoner", "mortadella"], grams: 15, kcal: 45 },
+      { id: "everyday-schinken", name: "Schinken (1 Scheibe)", phrases: ["schinken", "kochschinken", "katenschinken", "rohschinken"], grams: 20, kcal: 30 },
+      { id: "everyday-kaesescheibe", name: "Käse (1 Scheibe)", phrases: ["kaesescheibe", "scheibe kaese", "scheibletten"], grams: 25, kcal: 90 },
+      { id: "everyday-fischfilet", name: "Fischfilet gebraten", phrases: ["fischfilet", "seelachsfilet", "fisch", "kabeljau", "seelachs", "rotbarsch", "alaska seelachs"], grams: 150, kcal: 180 },
+      { id: "everyday-kotelett", name: "Kotelett gebraten", phrases: ["kotelett", "schweinekotelett", "kotelette", "koteletts"], grams: 150, kcal: 330 },
+      { id: "everyday-weisswurst", name: "Weißwurst", phrases: ["weisswurst", "weisswuerste"], grams: 80, kcal: 230 },
+      { id: "everyday-obstsalat", name: "Obstsalat", phrases: ["obstsalat", "fruchtsalat"], grams: 200, kcal: 110 },
+      { id: "everyday-pfannkuchen", name: "Pfannkuchen", phrases: ["pfannkuchen", "eierkuchen", "pfannekuchen", "crepes", "crepe"], grams: 110, kcal: 250 },
+      { id: "everyday-kaesespaetzle", name: "Käsespätzle (Teller)", phrases: ["kaesespaetzle", "kaesspaetzle"], grams: 350, kcal: 650 },
+      { id: "everyday-senfeier", name: "Senfeier (2 Eier mit Soße)", phrases: ["senfeier", "eier in senfsosse", "eier in senfsauce"], grams: 250, kcal: 330 },
+      { id: "everyday-beeren", name: "Beeren", phrases: ["beeren", "beerenmix", "heidelbeeren", "himbeeren", "erdbeeren", "blaubeeren"], grams: 125, kcal: 50 },
+      { id: "everyday-halbes-haehnchen", name: "Halbes Hähnchen (Grillhähnchen)", phrases: ["halbes haehnchen", "grillhaehnchen", "brathaehnchen", "haehnchen halbes", "grillhaehnchen halbes", "broiler", "halbes huhn"], grams: 300, kcal: 650 },
+      { id: "everyday-tomatensosse", name: "Tomatensoße", phrases: ["tomatensosse", "tomatensauce", "tomatensosse", "tomatensoss"], grams: 120, kcal: 60 },
+      { id: "everyday-parmesan", name: "Parmesan (gerieben)", phrases: ["parmesan", "reibekaese", "geriebener kaese"], grams: 10, kcal: 40 },
+      { id: "everyday-gruene-bohnen", name: "Grüne Bohnen gekocht", phrases: ["bohnen", "gruene bohnen", "brechbohnen", "prinzessbohnen", "schnippelbohnen"], grams: 150, kcal: 45 },
+      { id: "everyday-quark", name: "Quark (Becher 250 g)", phrases: ["quark", "speisequark"], grams: 250, kcal: 180 },
+      { id: "everyday-leberkaese-semmel", name: "Leberkäsesemmel", phrases: ["leberkaese semmel", "leberkaesesemmel", "leberkaese broetchen", "leberkaesebroetchen", "fleischkaese broetchen"], grams: 180, kcal: 480 },
       { id: "everyday-broetchen", name: "Brötchen", phrases: ["broetchen"], grams: 50, kcal: 130 },
       { id: "everyday-vollkornbroetchen", name: "Vollkornbrötchen", phrases: ["vollkornbroetchen"], grams: 50, kcal: 120 },
       { id: "everyday-putenschinken", name: "Putenschinken", phrases: ["putenschinken", "puten schinken"], grams: 50, kcal: 75 },
@@ -5646,6 +5667,8 @@
     }
     /* übliche Portion (g) und Gewicht je Stück, wenn keine Menge angegeben ist (2026-12-17) */
     const PARSE_PORTIONS = [
+      [/toast hawaii/, 150, 150], [/klopse|koenigsberger/, 300, 75], [/bauernfruehstueck/, 350, 0], [/curry/, 350, 0],
+      [/matjes|hering/, 120, 60], [/oel\b|leinoel|olivenoel|rapsoel/, 10, 10], [/rindfleisch|schweinefleisch|fleisch\b|gyros|haxe/, 150, 150],
       [/krokett/, 150, 25], [/kloss|kloess|knoedel/, 240, 120], [/spaetzle/, 200, 0], [/pueree|kartoffelbrei/, 200, 0],
       [/bratkartoffel|salzkartoffel|kartoffeln gekocht|pellkartoffel/, 200, 0], [/kartoffelsalat|nudelsalat/, 200, 0],
       [/pommes|frites/, 150, 0], [/reis\b|reis,|nudeln|teigwaren|spaghetti/, 200, 0],
@@ -5657,10 +5680,16 @@
       [/salat/, 100, 0], [/sauce|sosse/, 60, 0], [/speck/, 30, 10], [/pinkel/, 120, 120], [/broetchen|semmel/, 60, 60], [/brot\b|brot,/, 50, 50]
     ];
     function parsePortionHint(food, term) {
-      const hay = foldFood((food && food.name || "") + " " + (term || ""));
-      for (let i = 0; i < PARSE_PORTIONS.length; i++) {
-        if (PARSE_PORTIONS[i][0].test(hay)) return { portion: PARSE_PORTIONS[i][1], piece: PARSE_PORTIONS[i][2] };
+      const tries = [foldFood(term || ""), foldFood(food && food.name || "")];
+      for (let k = 0; k < tries.length; k++) {
+        if (!tries[k]) continue;
+        for (let i = 0; i < PARSE_PORTIONS.length; i++) {
+          if (PARSE_PORTIONS[i][0].test(tries[k])) return { portion: PARSE_PORTIONS[i][1], piece: PARSE_PORTIONS[i][2] };
+        }
       }
+      // Gerichte aus der Datenbank: 1 Teller, sonst 100 g statt riesiger Standardportion
+      const code = String(food && food.id || "").slice(4);
+      if (/^[XY]/.test(code)) return { portion: 300, piece: 300 };
       return null;
     }
     function fillParseQty(row, food) {
@@ -5780,7 +5809,8 @@
       [/^bratkartoffel(n)?$/, "bratkartoffeln aus pellkartoffeln"],
       [/^salzkartoffel(n)?$|^pellkartoffel(n)?$/, "kartoffeln gekocht"],
       [/^fischstaebchen$/, "fischstaebchen gebraten"],
-      [/^pizza salami$|^salamipizza$/, "pizza salame"]
+      [/^pizza salami$|^salamipizza$/, "pizza salame"],
+      [/^erbseneintopf$/, "erbsen eintopf"], [/^linseneintopf$/, "linsen eintopf"], [/^bohneneintopf$/, "bohnen eintopf"], [/^kartoffeleintopf$/, "kartoffel eintopf"]
     ];
     function parseNormalQuery(term) {
       const t = String(term || "").trim();
@@ -5829,8 +5859,13 @@
     function parseSingulars(term) {
       if (!term || term.indexOf(" ") >= 0 || term.length < 5) return [];
       const out = [];
-      [/en$/, /n$/, /e$/, /s$/, /er$/].forEach(function (re) {
-        if (re.test(term)) { const v = term.replace(re, ""); if (v.length >= 4 && out.indexOf(v) < 0) out.push(v); }
+      [/en$/, /n$/, /e$/, /s$/, /er$/, /ern$/].forEach(function (re) {
+        if (re.test(term)) {
+          const v = term.replace(re, "");
+          [v, v.replace(/ue(?=[^aeiou]*$)/, "u").replace(/ae(?=[^aeiou]*$)/, "a").replace(/oe(?=[^aeiou]*$)/, "o")].forEach(function (x) {
+            if (x.length >= 3 && out.indexOf(x) < 0) out.push(x);
+          });
+        }
       });
       return out;
     }
@@ -5901,8 +5936,13 @@
       return out;
     }
     // Ein Posten → Menge, Lebensmittel-Begriff, Zubereitung
+    const PARSE_NOISE_RE = /^(heute|gestern|vorhin|eben|morgens|mittags|abends|nachmittags|frueh|mittag|abend|nachmittag|fruehstueck|fruehstuck|mittagessen|abendessen|abendbrot|zwischenmahlzeit|snack|zum|zur|hatte|habe|hab|hatten|haben|ich|wir|gegessen|getrunken|gefruehstueckt|essen|trinken|gab|es|dann|danach|nur|lecker|gerade|insgesamt|zusammen|ungefaehr|bisschen|teller|grosse[rsn]?|kleine[rsn]?|normale[rsn]?|portion)$/;
     function parseSegment(seg) {
-      const toks = seg.split(/\s+/).filter(Boolean);
+      const HALF = { halb: 0.5, halbe: 0.5, halber: 0.5, halbes: 0.5, halben: 0.5, anderthalb: 1.5, eineinhalb: 1.5 };
+      let toks0 = seg.replace(/[:!?"()]/g, " ").split(/\s+/).filter(Boolean);
+      // „halbes Hähnchen“ bleibt als Name erhalten, sonst ist „halb“ eine Menge
+      if (!/halbe[sn]? (haehnchen|huhn)|haehnchen halbes/.test(seg)) toks0 = toks0.map(function (t) { return HALF[t] != null ? String(HALF[t]) : t; });
+      const toks = toks0.filter(function (t, i) { return !(PARSE_NOISE_RE.test(t) && !(t === "portion" && i > 0 && /^\d/.test(toks0[i - 1]))); });
       const isNum = function (t) { return /^\d+(?:[.,]\d+)?$/.test(t) || !!PARSE_NUM[t]; };
       const lead = [];
       let j = 0;
@@ -5992,7 +6032,9 @@
       const phrases = parsePhrases();
       const hits = [];
       const pushHit = function (food, qty, info) {
-        const row = Object.assign({ analog: !!info.analog }, qty);
+        const row = Object.assign({ analog: !!info.analog, term: info.term }, qty);
+        // „Kaffee mit Milch“: ein Schuss Milch, kein ganzes Glas
+        if (row.amount == null && /milch|sahne|kaffeesahne/i.test(food.name || "") && hits.some(function (h) { return /kaffee|tee|espresso|cappuccino/i.test(h.name || ""); })) row.small = true;
         const r = fillParseQty(row, food);
         r.term = info.term;
         r.prep = info.prep || "";
@@ -6079,12 +6121,25 @@
         if (!words.length) return;
         if (found.length && words.length === 1 && words[0].length < 4) return;
         const joined = words.join(" ");
+        // ganzer Rest oder einzelne Wörter sicher bekannt? (z. B. „Leberkäse“ neben „Semmel“)
+        const wholeRest = parseWholeTerm(joined, part.prep, phrases);
+        if (wholeRest) {
+          pushHit(wholeRest.food, takeQty(), { term: joined, prep: part.prep, everyday: wholeRest.everyday, analog: wholeRest.analog, fromBls: wholeRest.fromBls });
+          return;
+        }
+        if (words.length > 1) {
+          const single = words.map(function (w) { return { w: w, hit: parseWholeTerm(w, part.prep, phrases) }; });
+          if (single.every(function (x) { return x.hit; })) {
+            single.forEach(function (x) { pushHit(x.hit.food, takeQty(), { term: x.w, prep: part.prep, everyday: x.hit.everyday, analog: x.hit.analog, fromBls: x.hit.fromBls }); });
+            return;
+          }
+        }
         let fuzzy = null, bestD = 99;
         phrases.forEach((p) => {
           words.concat([joined]).forEach((w) => {
-            if (w.length < 4 || Math.abs(p.phrase.length - w.length) > 2) return;
+            if (w.length < 6 || Math.abs(p.phrase.length - w.length) > 1 || w.slice(0, 2) !== p.phrase.slice(0, 2)) return;
             const d = levDist(w, p.phrase);
-            const allow = w.length >= 8 ? 2 : 1;
+            const allow = w.length >= 9 ? 2 : 1;
             if (d && d <= allow && d < bestD) { bestD = d; fuzzy = p.food; }
           });
         });
@@ -6158,6 +6213,18 @@
       }
       if (cook) searchBls(core + " " + cook, "", "", 3).forEach(push);
       searchBls(core, "", "", 5).forEach(push);
+      // Gerichte in Umgangssprache und zusammengesetzte Wörter („Zwiebelschnitzel“ → Schnitzel)
+      const nq = parseNormalQuery(core);
+      if (nq && nq !== comp) searchBls(nq, "", "", 4).forEach(push);
+      parseSingulars(core).forEach(function (sg) { const q2 = parseNormalQuery(sg) || sg; searchBls(q2, "", "", 2).forEach(push); });
+      if (out.length < 3 && core.indexOf(" ") < 0) {
+        for (let i = 3; i <= core.length - 5 && out.length < 5; i++) {
+          const head = core.slice(i);
+          const hq = parseNormalQuery(head) || head;
+          const hl = searchBls(hq, "", "", 4);
+          if (hl.length) { hl.forEach(push); break; }
+        }
+      }
       everydayAsFoods().filter(function (fd) { return foodMatches(fd, core, "", ""); }).slice(0, 2).forEach(push);
       return out;
     }
@@ -6175,7 +6242,13 @@
       const uid = esc(row.uid);
       const term = row.term || row.name || "";
       const open = !!row.ask;
+      const alt = open ? "" : parseSwapCandidates([term, row.prep || ""].join(" ")).filter(function (f) { return f.id !== row.foodId; }).slice(0, 3);
+      const altHtml = alt.length ? '<div class="parse-alt"><span class="muted">Oder meintest du:</span> ' + alt.map(function (food) {
+        parseSwapFoods[food.id] = food;
+        return '<button type="button" class="parse-chip" data-parse-pick="' + uid + '" data-food="' + esc(food.id) + '">' + esc(food.name.length > 42 ? food.name.slice(0, 40) + "…" : food.name) + "</button>";
+      }).join("") + "</div>" : "";
       return '<div class="parse-swap">'
+        + altHtml
         + (open ? '<p class="parse-ask">Nicht sicher erkannt: Bitte das richtige Lebensmittel antippen.</p>' : "")
         + '<button class="btn" type="button" data-parse-swap="' + uid + '">' + (open ? "Auswahl ein-/ausblenden" : "Falsches Lebensmittel? Ändern") + "</button>"
         + '<div class="parse-swapbox' + (open ? "" : " hidden") + '" data-parse-swapbox="' + uid + '">'
@@ -6480,7 +6553,17 @@
         } catch (e) {}
       }
     }
+    function parseSlotFromText(t) {
+      const f = foldFood(t || "");
+      if (/fruehstueck|morgens|gefruehstueckt/.test(f)) return "fruehstueck";
+      if (/mittagessen|\bmittags?\b/.test(f)) return "mittag";
+      if (/abendessen|abendbrot|\babends?\b/.test(f)) return "abend";
+      if (/snack|zwischendurch|nachmittags?/.test(f)) return "snack";
+      return "";
+    }
     async function runParseMeal() {
+      const slotHint = parseSlotFromText($("parseText").value);
+      if (slotHint && $("parseSlot")) { $("parseSlot").value = slotHint; $("parseSlot").dispatchEvent(new Event("change", { bubbles: true })); }
       const res = parseMealText($("parseText").value);
       if (!res.ok) {
         parseDraft = [];
