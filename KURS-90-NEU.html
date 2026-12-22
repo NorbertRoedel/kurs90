@@ -834,7 +834,7 @@
     <div class="lock-card card pad">
       <p class="section-kicker">KURS 90</p>
       <h2 id="lockTitle">Kennwort</h2>
-      <p class="app-version">Version 22.12.2026</p>
+      <p class="app-version">Version 22.12.2026 (2)</p>
       <p class="muted" id="lockCopy">Bitte Kennwort eingeben, um Mein Plan zu öffnen.</p>
       <form id="lockForm">
         <div class="lock-fields" id="lockSetup" hidden>
@@ -880,7 +880,7 @@
         <p class="brand-kicker" id="brandKicker">Heute</p>
         <h1>KURS 90</h1>
         <p class="brand-sub">KURS-90-NEU.html</p>
-        <p class="app-version">Version 22.12.2026</p>
+        <p class="app-version">Version 22.12.2026 (2)</p>
       </div>
     </header>
 
@@ -1642,7 +1642,7 @@
           </div>
           <div>
             <label for="fSteps">Schritte</label>
-            <input id="fSteps" type="number" step="1" min="0" max="80000" placeholder="Ziel 8.000" />
+            <input id="fSteps" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="Ziel 8.000" />
           </div>
           <div class="sep-note" id="eatHint">Tagesbudget: 1.800 kcal. Die Uhr-kcal kommen nicht obendrauf.</div>
           <div>
@@ -2083,6 +2083,13 @@
       else s = s.replace(",", ".");
       const n = Number(s);
       return Number.isFinite(n) ? n : null;
+    }
+    // Schritte sind ganze Zahlen: Punkt, Komma und Leerzeichen gelten als Tausendertrennung (8.500 = 8500)
+    function parseSteps(v) {
+      const s = String(v == null ? "" : v).trim().replace(/\s*schritte?$/i, "");
+      if (!/^\d+$/.test(s) && !/^\d{1,3}([.,'’\s]\d{3})+$/.test(s)) return null;
+      const n = Number(s.replace(/\D/g, ""));
+      return n <= 80000 ? n : null;
     }
     function isTyping() {
       const el = document.activeElement;
@@ -3180,8 +3187,47 @@
       if (typeof renderMotivation === "function") renderMotivation();
     }
 
+    // Schritte sofort sichern, damit sie ohne „Speichern“ oder beim Neuzeichnen nicht verloren gehen
+    function saveTypedSteps() {
+      const d = $("fDate").value;
+      const steps = parseSteps($("fSteps").value);
+      if (!d || steps == null) return false;
+      if (state.logs[d] && state.logs[d].steps === steps) return false;
+      ensureLog(d);
+      state.logs[d].steps = steps;
+      save(state);
+      return true;
+    }
+    function stepsInputBad() {
+      return $("fSteps").value.trim() !== "" && parseSteps($("fSteps").value) == null;
+    }
+    $("fSteps").addEventListener("change", () => {
+      if (stepsInputBad()) { toast("Schritte bitte als Zahl bis 80.000 eintragen"); return; }
+      if (!saveTypedSteps()) return;
+      render();
+      toast(fmtInt(state.logs[$("fDate").value].steps) + " Schritte gespeichert");
+    });
+
+    // App blieb über Mitternacht offen: beim Zurückkehren von „gestern“ auf den neuen Tag wechseln
+    let lastSeenToday = todayISO();
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { saveTypedSteps(); return; }
+      const t = todayISO();
+      if (t === lastSeenToday) return;
+      const wasToday = selectedDate === lastSeenToday;
+      lastSeenToday = t;
+      if (!wasToday) { render(); return; }
+      if (document.activeElement && document.activeElement.id === "fSteps") document.activeElement.blur();
+      setWorkDate(t);
+    });
+
     $("logForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (stepsInputBad()) {
+        toast("Schritte bitte als Zahl bis 80.000 eintragen");
+        $("fSteps").focus();
+        return;
+      }
       const d = $("fDate").value;
       const num = (id) => parseNum($(id).value);
       const w = num("fWeight");
@@ -3192,7 +3238,7 @@
         weight: w,
         waist: num("fWaist"),
         waistNote: prevLog.waistNote != null ? prevLog.waistNote : null,
-        steps: num("fSteps"),
+        steps: parseSteps($("fSteps").value),
         intake: mealSum.count ? mealSum.kcal : num("fIntake"),
         kcal: num("fKcal"),
         note: $("fNote").value.trim()
