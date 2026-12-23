@@ -834,7 +834,7 @@
     <div class="lock-card card pad">
       <p class="section-kicker">KURS 90</p>
       <h2 id="lockTitle">Kennwort</h2>
-      <p class="app-version">Version 22.12.2026 (2)</p>
+      <p class="app-version">Version 23.12.2026</p>
       <p class="muted" id="lockCopy">Bitte Kennwort eingeben, um Mein Plan zu öffnen.</p>
       <form id="lockForm">
         <div class="lock-fields" id="lockSetup" hidden>
@@ -880,7 +880,7 @@
         <p class="brand-kicker" id="brandKicker">Heute</p>
         <h1>KURS 90</h1>
         <p class="brand-sub">KURS-90-NEU.html</p>
-        <p class="app-version">Version 22.12.2026 (2)</p>
+        <p class="app-version">Version 23.12.2026</p>
       </div>
     </header>
 
@@ -2146,26 +2146,38 @@
 
     function firstWeighDay() { return "2026-11-12"; }
 
+    // Einmalig verschobene Wiegetage: regulärer Donnerstag → Ersatztag
+    const WEIGH_SHIFTS = { "2026-12-24": "2026-12-26" };
+    const WD_LONG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+
+    function isShiftedWeighDay(iso) {
+      return Object.values(WEIGH_SHIFTS).includes(iso);
+    }
+
     function weighDayOnOrBefore(iso) {
       let d = iso;
-      while (weekday(d) !== WEIGH_WEEKDAY) d = addDays(d, -1);
+      while (!isWeighDay(d) && d > firstWeighDay()) d = addDays(d, -1);
       return d;
     }
 
     function isWeighDay(iso) {
-      return weekday(iso) === WEIGH_WEEKDAY && iso >= firstWeighDay();
+      if (iso < firstWeighDay() || WEIGH_SHIFTS[iso]) return false;
+      return weekday(iso) === WEIGH_WEEKDAY || isShiftedWeighDay(iso);
     }
 
     function nextWeighDay(iso) {
-      if (isWeighDay(iso)) return iso;
       if (iso < firstWeighDay()) return firstWeighDay();
-      return weighDayAfter(iso);
+      return isWeighDay(iso) ? iso : weighDayAfter(iso);
     }
 
     function weighDayAfter(iso) {
       let d = addDays(iso, 1);
-      while (weekday(d) !== WEIGH_WEEKDAY) d = addDays(d, 1);
+      while (!isWeighDay(d)) d = addDays(d, 1);
       return d;
+    }
+
+    function weighDayLabel(iso) {
+      return WD_LONG[weekday(iso)] + ", " + deDate(iso);
     }
 
     const WD_SHORT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -2246,7 +2258,7 @@
       if (iso < PLAN.startDate) return "vor Start";
       if (targetOn(iso) <= PLAN.targetWeight && iso > PLAN.startDate) return "Ziel";
       if (iso === PLAN.startDate) return "Start";
-      if (isWeighDay(iso)) return "Donnerstag";
+      if (isWeighDay(iso)) return WD_LONG[weekday(iso)];
       return "Woche";
     }
 
@@ -2910,7 +2922,7 @@
         if (isWeighDay(todayISO())) {
           return `Heute ist Wiegetag. Soll <strong>${fmt(sollToday)} kg</strong>. Kurs: <strong>0,80 kg pro Woche</strong>.`;
         }
-        return `Nächster Wiegetag: <strong>Donnerstag, ${deDate(nxt)}</strong>. Soll dann <strong>${fmt(targetOn(nxt))} kg</strong> · 0,80 kg/Woche.`;
+        return `Nächster Wiegetag: <strong>${weighDayLabel(nxt)}</strong>. Soll dann <strong>${fmt(targetOn(nxt))} kg</strong> · 0,80 kg/Woche.`;
       })();
 
       const referenceWeighDay = todayISO() < firstWeighDay() ? null : weighDayOnOrBefore(todayISO());
@@ -2939,7 +2951,7 @@
         setAmpel(lights.overall, words[lights.overall],
           isWeighDay(todayISO())
             ? "Wiegetag: Waage, 1.800 kcal und 8.000 Schritte."
-            : "Heute: Essen und Schritte. Nächstes Wiegen am Donnerstag."
+            : "Heute: Essen und Schritte. Nächstes Wiegen am " + weighDayLabel(nextWeighDay(todayISO())) + "."
         );
       }
 
@@ -3066,7 +3078,8 @@
       const showStartKg = selectedDate === PLAN.startDate && !userHasStartWeight() ? "" : (row.weight != null ? fmtInput(row.weight) : "");
       fillIfIdle("fWeight", showStartKg);
       $("fWeightLabel").textContent = selectedDate === PLAN.startDate ? "Startgewicht (kg)" : "Gewicht (kg)";
-      $("fWeight").placeholder = selectedDate === PLAN.startDate ? "Wert vom 01.11." : (isWeighDay(selectedDate) ? "heute wiegen, z. B. 108,4" : "nur donnerstags");
+      const shiftedTo = WEIGH_SHIFTS[selectedDate];
+      $("fWeight").placeholder = selectedDate === PLAN.startDate ? "Wert vom 01.11." : (isWeighDay(selectedDate) ? "heute wiegen, z. B. 108,4" : (shiftedTo ? "erst am " + deDate(shiftedTo) : "nur donnerstags"));
       fillIfIdle("fWaist", row.waist ?? "");
       fillIfIdle("fSteps", row.steps ?? "");
       fillIfIdle("fIntake", row.intake ?? "");
@@ -3080,8 +3093,10 @@
       $("eatHint").textContent = (selectedDate === todayISO() ? "Heute darfst du " : ("Am " + deDate(selectedDate) + " darfst du ")) + `${fmtInt(dayCal.budget)} kcal essen. Die Uhr-kcal kommen nicht obendrauf. Schrittziel: ${fmtInt(PLAN.stepGoal)}.`;
       $("formTitle").textContent = selectedDate === todayISO() ? "Eintrag für heute" : "Eintrag für " + deDate(selectedDate);
       if ($("logKicker")) $("logKicker").textContent = workDateTitle(selectedDate);
-      $("weighHint").textContent = isWeighDay(selectedDate)
-        ? (selectedDate === todayISO() ? "Wiegetag (Donnerstag): " : ("Wiegetag " + deDate(selectedDate) + ": ")) + "Gewicht, Bauch, 1.800 kcal, 8.000 Schritte und Aktivitätskalorien eintragen."
+      $("weighHint").textContent = shiftedTo
+        ? "Wiegetag einmalig verschoben auf " + weighDayLabel(shiftedTo) + ". Heute zählen Essen, Schritte und Aktivitätskalorien."
+        : isWeighDay(selectedDate)
+        ? (selectedDate === todayISO() ? "Wiegetag (" + WD_LONG[weekday(selectedDate)] + "): " : ("Wiegetag " + deDate(selectedDate) + ": ")) + "Gewicht, Bauch, 1.800 kcal, 8.000 Schritte und Aktivitätskalorien eintragen."
         : (selectedDate === PLAN.startDate
           ? "Starttag 01.11.: Hier dein Startgewicht eintragen, dann Speichern. Nächstes Wiegen: Donnerstag, 12.11."
           : (selectedDate === todayISO() ? "Kein Wiegetag. Heute: Essen (1.800), Schritte (8.000) und Aktivitätskalorien. Gewicht nur donnerstags." : "Kein Wiegetag. Für " + deDate(selectedDate) + ": Essen, Schritte und Aktivitätskalorien. Gewicht nur donnerstags."));
@@ -3127,7 +3142,7 @@
         const hasDay = log.intake != null || log.steps != null || activityKcal(log) != null || dlt != null;
         const dayLight = hasDay ? courseColor(dlt, log.intake, eatBudgetOn().budget, log.steps).overall : null;
         const ph = phaseOf(d);
-        const pill = ph === "Start" || ph === "Donnerstag" ? "kick" : ph === "Ziel" ? "done" : "cruise";
+        const pill = ph === "Start" || (weigh && ph !== "Ziel") ? "kick" : ph === "Ziel" ? "done" : "cruise";
         const ampelCell = dayLight
           ? `<span class="mini-ampel" title="${dayLight}"><span class="lamp${dayLight==="green"?" on green":""}"></span><span class="lamp${dayLight==="yellow"?" on yellow":""}"></span><span class="lamp${dayLight==="red"?" on red":""}"></span></span>`
           : "—";
@@ -3161,7 +3176,7 @@
           const hasDay = log.intake != null || log.steps != null || activityKcal(log) != null || ist != null || log.waist != null || !!note;
           if (!hasDay && d !== todayISO() && d !== PLAN.startDate && !weigh) continue;
           const ph = phaseOf(d);
-          const pill = ph === "Start" || ph === "Donnerstag" ? "kick" : ph === "Ziel" ? "done" : "cruise";
+          const pill = ph === "Start" || (weigh && ph !== "Ziel") ? "kick" : ph === "Ziel" ? "done" : "cruise";
           const rowCls = [d === todayISO() ? "today" : "", weigh || d === PLAN.startDate ? "weigh" : ""].filter(Boolean).join(" ");
           out.push(`<article class="jcard clickable ${rowCls}" data-date="${d}">
             <div class="jtop"><strong>${deDate(d)}</strong><span class="pill ${pill}">${ph}</span></div>
@@ -3317,7 +3332,8 @@
           if (courseColor(null, log.intake, budget, log.steps).overall === "green") green++;
         }
       }
-      const prevW = state.logs[addDays(endIso, -7)] && state.logs[addDays(endIso, -7)].weight;
+      const prevDay = weighDayOnOrBefore(addDays(endIso, -1));
+      const prevW = state.logs[prevDay] && state.logs[prevDay].weight;
       const nowW = state.logs[endIso] && state.logs[endIso].weight;
       return {
         eatAvg: eatDays ? Math.round(eatSum / eatDays) : null, budget,
@@ -3393,13 +3409,14 @@
         const nxt = nextWeighDay(today);
         const days = Math.round((parseISO(nxt) - parseISO(today)) / 86400000);
         const soll = targetOn(nxt);
+        const shifted = isShiftedWeighDay(nxt) ? " · einmalig verschoben" : "";
         if (days === 1) {
           cls = "tomorrow";
           title = "Morgen ist Wiegetag";
-          sub = "Donnerstag, " + deDate(nxt) + (soll != null ? " · Soll dann " + fmt(soll) + " kg" : "");
+          sub = weighDayLabel(nxt) + shifted + (soll != null ? " · Soll dann " + fmt(soll) + " kg" : "");
         } else {
-          title = "Nächster Wiegetag: Donnerstag, " + deDate(nxt);
-          sub = "noch " + days + " Tage" + (soll != null ? " · Soll dann " + fmt(soll) + " kg" : "");
+          title = "Nächster Wiegetag: " + weighDayLabel(nxt);
+          sub = "noch " + days + " Tage" + shifted + (soll != null ? " · Soll dann " + fmt(soll) + " kg" : "");
         }
       }
       el.className = "weigh-banner" + (cls ? " " + cls : "");
