@@ -834,7 +834,7 @@
     <div class="lock-card card pad">
       <p class="section-kicker">KURS 90</p>
       <h2 id="lockTitle">Kennwort</h2>
-      <p class="app-version">Version 23.12.2026</p>
+      <p class="app-version">Version 23.12.2026 (2)</p>
       <p class="muted" id="lockCopy">Bitte Kennwort eingeben, um Mein Plan zu öffnen.</p>
       <form id="lockForm">
         <div class="lock-fields" id="lockSetup" hidden>
@@ -880,7 +880,7 @@
         <p class="brand-kicker" id="brandKicker">Heute</p>
         <h1>KURS 90</h1>
         <p class="brand-sub">KURS-90-NEU.html</p>
-        <p class="app-version">Version 23.12.2026</p>
+        <p class="app-version">Version 23.12.2026 (2)</p>
       </div>
     </header>
 
@@ -2651,6 +2651,25 @@
         btn.classList.toggle("active", btn.getAttribute("data-group") === groupOf[id]);
       });
       window.scrollTo(0, 0);
+      if (id === "journal") scrollJournalToToday();
+    }
+    // Tagebuch beim heutigen Tag öffnen: Tabelle (PC) scrollt im Rahmen, Karten (Handy) mit der Seite
+    function scrollJournalToToday() {
+      const row = $("journalBody").querySelector("tr.today");
+      if (row && row.offsetParent) {
+        const wrap = row.closest(".journal-wrap");
+        const box = wrap.getBoundingClientRect();
+        const r = row.getBoundingClientRect();
+        wrap.scrollTop += r.top - box.top - (wrap.clientHeight - r.height) / 2;
+        // niedriger Bildschirm (Handy quer): Seite nachziehen, falls die Zeile noch verdeckt ist
+        if (row.getBoundingClientRect().bottom > window.innerHeight - 90) row.scrollIntoView({ block: "center" });
+        return;
+      }
+      const card = $("journalCards").querySelector(".jcard.today");
+      if (!card || !card.offsetParent) return;
+      const bar = document.querySelector(".top-bar");
+      const barH = bar ? bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 0) : 0;
+      window.scrollTo(0, window.scrollY + card.getBoundingClientRect().top - barH - 16);
     }
 
     function latestLog() {
