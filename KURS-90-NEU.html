@@ -834,7 +834,7 @@
     <div class="lock-card card pad">
       <p class="section-kicker">KURS 90</p>
       <h2 id="lockTitle">Kennwort</h2>
-      <p class="app-version">Version 23.12.2026 (2)</p>
+      <p class="app-version">Version 25.12.2026</p>
       <p class="muted" id="lockCopy">Bitte Kennwort eingeben, um Mein Plan zu öffnen.</p>
       <form id="lockForm">
         <div class="lock-fields" id="lockSetup" hidden>
@@ -880,7 +880,7 @@
         <p class="brand-kicker" id="brandKicker">Heute</p>
         <h1>KURS 90</h1>
         <p class="brand-sub">KURS-90-NEU.html</p>
-        <p class="app-version">Version 23.12.2026 (2)</p>
+        <p class="app-version">Version 25.12.2026</p>
       </div>
     </header>
 
@@ -5430,7 +5430,7 @@
       { id: "everyday-pfannkuchen", name: "Pfannkuchen", phrases: ["pfannkuchen", "eierkuchen", "pfannekuchen", "crepes", "crepe"], grams: 110, kcal: 250 },
       { id: "everyday-kaesespaetzle", name: "Käsespätzle (Teller)", phrases: ["kaesespaetzle", "kaesspaetzle"], grams: 350, kcal: 650 },
       { id: "everyday-senfeier", name: "Senfeier (2 Eier mit Soße)", phrases: ["senfeier", "eier in senfsosse", "eier in senfsauce"], grams: 250, kcal: 330 },
-      { id: "everyday-beeren", name: "Beeren", phrases: ["beeren", "beerenmix", "heidelbeeren", "himbeeren", "erdbeeren", "blaubeeren"], grams: 125, kcal: 50 },
+      { id: "everyday-beeren", name: "Beeren", phrases: ["beeren", "beerenmix", "heidelbeeren", "himbeeren", "blaubeeren"], grams: 125, kcal: 50 },
       { id: "everyday-halbes-haehnchen", name: "Halbes Hähnchen (Grillhähnchen)", phrases: ["halbes haehnchen", "grillhaehnchen", "brathaehnchen", "haehnchen halbes", "grillhaehnchen halbes", "broiler", "halbes huhn"], grams: 300, kcal: 650 },
       { id: "everyday-tomatensosse", name: "Tomatensoße", phrases: ["tomatensosse", "tomatensauce", "tomatensosse", "tomatensoss"], grams: 120, kcal: 60 },
       { id: "everyday-parmesan", name: "Parmesan (gerieben)", phrases: ["parmesan", "reibekaese", "geriebener kaese"], grams: 10, kcal: 40 },
@@ -5777,12 +5777,36 @@
       if (/^[XY]/.test(code)) return { portion: 300, piece: 300 };
       return null;
     }
+    /* Gewicht je Stück (g), wenn eine Anzahl dasteht: „2 Kartoffeln“ = 2 × 100 g (2026-12-25) */
+    const PARSE_PIECES = [
+      [/kartoffel(salat|pueree|brei|suppe|puffer|gratin|kloss|kloesse|krokett|eintopf|pfanne)/, 0],
+      [/suesskartoffel(n)?\b/, 250], [/(ofen|back|folien)kartoffel(n)?\b/, 200], [/(^|\s)(pell|salz)?kartoffel(n)?\b/, 100],
+      [/(^|\s)(moehre|karotte)(n)?\b/, 80], [/(^|\s)zwiebel(n)?\b/, 80], [/(^|\s)paprika(schote|schoten)?(\s|$)/, 150], [/(^|\s)tomate(n)?\b/, 100], [/(^|\s)gurke(n)?\b/, 400],
+      [/(^|\s)erdbeere(n)?\b/, 15], [/(^|\s)(wein)?traube(n)?\b/, 5], [/(^|\s)(pflaume|zwetschge)(n)?\b/, 35], [/(^|\s)aprikose(n)?\b/, 40], [/(^|\s)(mandarine|clementine)(n)?\b/, 70], [/(^|\s)(pfirsich|nektarine)(e|n)?\b/, 130],
+      [/(^|\s)(apfel|aepfel)\b/, 150], [/(^|\s)birne(n)?\b/, 160], [/(^|\s)banane(n)?\b/, 120], [/(^|\s)orange(n)?\b/, 180], [/(^|\s)kiwi(s)?\b/, 75],
+      [/wiener wuerstchen|(^|\s)wiener\b|(^|\s)wuerstchen\b/, 50], [/(^|\s)(frikadelle|bulette)(n)?\b/, 100], [/(^|\s)(spiegelei|huehnerei|ei|eier|eiern)\b/, 60]
+    ];
+    function parsePieceGrams(food, term) {
+      const tries = [foldFood(term || ""), foldFood(food && food.name || "")];
+      for (let k = 0; k < tries.length; k++) {
+        if (!tries[k]) continue;
+        for (let i = 0; i < PARSE_PIECES.length; i++) {
+          if (PARSE_PIECES[i][0].test(tries[k])) return PARSE_PIECES[i][1] || null;
+        }
+      }
+      return null;
+    }
     function fillParseQty(row, food) {
       let amount = row.amount;
       let unit = row.unit;
       let guess = row.guess;
+      let pieceDone = false;
+      if (amount != null && (unit === "stuck" || !unit) && food && !food.everyday && !row.small) {
+        const pg = parsePieceGrams(food, row.term);
+        if (pg) { amount = Math.round(amount * pg); unit = food.unit === "ml" ? "ml" : "g"; pieceDone = true; }
+      }
       const generic = food && (food.bls || food.heuristic || String(food.id || "").indexOf("off-") === 0);
-      const hint = generic && !row.small ? parsePortionHint(food, row.term) : null;
+      const hint = generic && !row.small && !pieceDone ? parsePortionHint(food, row.term) : null;
       if (hint) {
         if (amount == null) { amount = hint.portion; unit = (food.unit === "ml") ? "ml" : "g"; guess = true; }
         else if (unit === "stuck" || !unit) { amount = Math.round(amount * (hint.piece || hint.portion)); unit = (food.unit === "ml") ? "ml" : "g"; }
@@ -5895,7 +5919,9 @@
       [/^salzkartoffel(n)?$|^pellkartoffel(n)?$/, "kartoffeln gekocht"],
       [/^fischstaebchen$/, "fischstaebchen gebraten"],
       [/^pizza salami$|^salamipizza$/, "pizza salame"],
-      [/^erbseneintopf$/, "erbsen eintopf"], [/^linseneintopf$/, "linsen eintopf"], [/^bohneneintopf$/, "bohnen eintopf"], [/^kartoffeleintopf$/, "kartoffel eintopf"]
+      [/^erbseneintopf$/, "erbsen eintopf"],
+      [/^(moehre|moehren|karotte|karotten)$/, "karotten moehren gekocht"], [/^zwiebel(n)?$/, "speisezwiebel"],
+      [/^suesskartoffel(n)?$/, "suesskartoffeln geduenstet"], [/^erdbeere(n)?$/, "erdbeere roh"], [/^paprika(schote|schoten)?$/, "paprika geduenstet"], [/^linseneintopf$/, "linsen eintopf"], [/^bohneneintopf$/, "bohnen eintopf"], [/^kartoffeleintopf$/, "kartoffel eintopf"]
     ];
     function parseNormalQuery(term) {
       const t = String(term || "").trim();
@@ -6077,7 +6103,7 @@
       (state.foodsCustom || []).forEach(function (f) {
         const sc = scoreFoodGuess(term, f);
         // nur ganze Wörter: „Pute“ ist nicht „Putenschinken“
-        if (sc >= 70 && sc > ownScore && (sc >= 90 || parseWholeWord(foldFood(f.name), term))) { ownScore = sc; own = f; }
+        if (sc >= 70 && sc > ownScore && (sc >= 100 || new RegExp("^" + parseEscRe(term) + "($|[\\s,(·-])").test(foldFood(f.name)))) { ownScore = sc; own = f; }
       });
       if (own) return { food: parsePrepVariant(own, term, prep), everyday: false };
       if (parseNormalQuery(term) && !parseCompoundQuery(term)) {
@@ -6094,7 +6120,7 @@
       let local = null, localScore = 0;
       allFoods().forEach(function (f) {
         const sc = scoreFoodGuess(term, f);
-        if (sc >= 90) {
+        if (sc >= 95 || (sc >= 90 && new RegExp("^" + parseEscRe(term) + "($|[\\s,(·-])").test(foldFood(f.name)))) {
           const v = sc * 1000 + favoriteBoost(f.id);
           if (v > localScore) { localScore = v; local = f; }
         }
