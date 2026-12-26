@@ -772,6 +772,14 @@
     .home-eat-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
     .home-eat-row .btn { min-height: 46px; padding-left: 26px; padding-right: 26px; }
     .home-eat-for { font-size: 14px; color: var(--muted); }
+    .home-eat-days { display: flex; gap: 8px; margin: 0 0 10px; }
+    .home-eat-days .btn { min-height: 44px; }
+    .quick-kcal { margin: 0; }
+    .home-eat .quick-kcal { margin-top: 16px; padding-top: 14px; border-top: 1px solid #cfe3f3; }
+    .quick-kcal-title { margin: 0 0 10px; font-size: 17px; font-weight: 700; color: var(--cream); }
+    .quick-kcal-fields { display: grid; grid-template-columns: minmax(110px, 1fr) 2fr; gap: 10px; }
+    .quick-kcal-fields input { width: 100%; font-size: 17px; }
+    #coachQuickKcal { margin: 0 0 16px; padding: 16px; border-radius: 18px; border: 2px solid #8cc4ea; background: #fff; }
     .today-nudge.evening { border-color: #e6b450; background: linear-gradient(135deg, #fffaf0, #fff3dc); }
     .today-nudge .tn-icon { font-size: 30px; line-height: 1; }
     .today-nudge .tn-text { flex: 1; min-width: 200px; }
@@ -834,7 +842,7 @@
     <div class="lock-card card pad">
       <p class="section-kicker">KURS 90</p>
       <h2 id="lockTitle">Kennwort</h2>
-      <p class="app-version">Version 25.12.2026</p>
+      <p class="app-version">Version 26.12.2026</p>
       <p class="muted" id="lockCopy">Bitte Kennwort eingeben, um Mein Plan zu öffnen.</p>
       <form id="lockForm">
         <div class="lock-fields" id="lockSetup" hidden>
@@ -880,7 +888,7 @@
         <p class="brand-kicker" id="brandKicker">Heute</p>
         <h1>KURS 90</h1>
         <p class="brand-sub">KURS-90-NEU.html</p>
-        <p class="app-version">Version 25.12.2026</p>
+        <p class="app-version">Version 26.12.2026</p>
       </div>
     </header>
 
@@ -908,11 +916,32 @@
       <div class="today-nudge evening hidden" id="lowKcalNudge"></div>
       <div class="home-eat" id="homeEat">
         <label for="homeEatText" class="home-eat-title">Was hast du gegessen?</label>
+        <div class="home-eat-days" role="group" aria-label="Tag für den Eintrag">
+          <button class="btn" type="button" id="homeEatToday">Heute</button>
+          <button class="btn" type="button" id="homeEatYesterday">Gestern</button>
+        </div>
         <textarea id="homeEatText" maxlength="400" placeholder="z. B. 500 g Krautsalat und 200 g Putensteak gegrillt"></textarea>
         <div class="home-eat-row">
           <button class="btn gold" type="button" id="homeEatRun">Auswerten</button>
           <span class="home-eat-for" id="homeEatFor">wird für heute eingetragen</span>
         </div>
+        <form class="quick-kcal" id="homeQuickKcal" autocomplete="off" novalidate>
+          <p class="quick-kcal-title" id="homeQkTitle">Oder nur Kalorien eintragen, ohne Mahlzeit</p>
+          <div class="quick-kcal-fields">
+            <div>
+              <label for="homeQkKcal">Kalorien</label>
+              <input id="homeQkKcal" type="text" inputmode="numeric" maxlength="12" placeholder="z. B. 1.200" />
+            </div>
+            <div>
+              <label for="homeQkNote">Notiz (freiwillig)</label>
+              <input id="homeQkNote" type="text" maxlength="60" placeholder="z. B. Essen in Dänemark" />
+            </div>
+          </div>
+          <div class="home-eat-row">
+            <button class="btn gold" type="submit" id="homeQkSave">Kalorien speichern</button>
+            <span class="home-eat-for" id="homeQkFor">wird für heute eingetragen</span>
+          </div>
+        </form>
       </div>
       <div class="week-teaser hidden" id="weekTeaser"></div>
       <p class="home-kicker" id="homeKicker">Heute</p>
@@ -1250,6 +1279,24 @@
         <p class="section-kicker">Schnell eintragen – wie zuletzt</p>
         <div class="repeat-btns" id="repeatBtns"></div>
       </div>
+      <form class="quick-kcal" id="coachQuickKcal" autocomplete="off" novalidate>
+        <p class="quick-kcal-title" id="coachQkTitle">Nur Kalorien eintragen, ohne Mahlzeit</p>
+        <div class="quick-kcal-fields">
+          <div>
+            <label for="coachQkKcal">Kalorien</label>
+            <input id="coachQkKcal" type="text" inputmode="numeric" maxlength="12" placeholder="z. B. 1.200" />
+          </div>
+          <div>
+            <label for="coachQkNote">Notiz (freiwillig)</label>
+            <input id="coachQkNote" type="text" maxlength="60" placeholder="z. B. Essen in Dänemark" />
+          </div>
+        </div>
+        <div class="home-eat-row">
+          <button class="btn gold" type="submit" id="coachQkSave">Kalorien speichern</button>
+          <button class="btn hidden" type="button" id="coachQkCancel">Abbrechen</button>
+          <span class="home-eat-for" id="coachQkFor">wird für heute eingetragen</span>
+        </div>
+      </form>
       <div class="meal-pick" id="mealPick">
         <p class="section-kicker">Mahlzeit aus meinem Plan auswählen</p>
         <div class="meal-pick-head">
@@ -4644,7 +4691,7 @@
           }
           const m = g.items[0];
           html += '<article class="meal-item"><div class="mtop"><div><p class="mname">' + esc(m.name) + "</p>"
-            + '<p class="muted">' + fmt(m.amount, 1) + " " + (m.unit === "stuck" ? "Stück" : m.unit) + " · " + fmtInt(m.grams) + " g</p></div>"
+            + '<p class="muted">' + (m.kcalOnly ? "nur Kalorien, ohne Mahlzeit" : fmt(m.amount, 1) + " " + (m.unit === "stuck" ? "Stück" : m.unit) + " · " + fmtInt(m.grams) + " g") + "</p></div>"
             + '<div class="fkcal">' + fmtInt(m.kcal) + " kcal</div></div>"
             + '<p class="muted">Eiweiß ' + (m.protein != null ? fmt(m.protein, 1) + " g" : "—")
             + " · Kohlenhydrate " + (m.carbs != null ? fmt(m.carbs, 1) + " g" : "—")
@@ -4708,6 +4755,7 @@
         + " · Summe " + (sumKcal != null ? fmtInt(sumKcal) + " kcal" : "—") + "</p>");
     }
     function showCoachView() {
+      renderQuickKcal();
       $("coachDayView").classList.toggle("hidden", coachView !== "tag");
       $("coachWeekView").classList.toggle("hidden", coachView !== "woche");
       $("coachMonthView").classList.toggle("hidden", coachView !== "monat");
@@ -4859,9 +4907,90 @@
       toast("Im Tageskonto: " + fmtInt(entry.kcal) + " kcal");
       setTimeout(() => { coachSaving = false; $("coachSave").disabled = false; }, 500);
     }
+    /* ---- Nur Kalorien eintragen, ohne Lebensmittel (zählt wie jede Mahlzeit zur Tagessumme) ---- */
+    const KCAL_ONLY_NAME = "Kalorien ohne Mahlzeit";
+    const KCAL_ONLY_MAX = 8000;
+    let quickKcalEditId = null;
+    function quickKcalDayText(d) {
+      const t = todayISO();
+      return d === t ? "wird für heute eingetragen" : (d === addDays(t, -1) ? "wird für gestern eingetragen" : "wird für den " + deDate(d) + " eingetragen");
+    }
+    function parseKcalInput(v) {
+      const n = parseSteps(String(v == null ? "" : v).trim().replace(/\s*(kcal|kalorien)$/i, ""));
+      return n != null && n > 0 && n <= KCAL_ONLY_MAX ? n : null;
+    }
+    function closeQuickKcalEdit() {
+      quickKcalEditId = null;
+      $("coachQkKcal").value = "";
+      $("coachQkNote").value = "";
+      renderQuickKcal();
+    }
+    function renderQuickKcal() {
+      if (quickKcalEditId && !(state.meals || []).some((m) => m.id === quickKcalEditId)) { closeQuickKcalEdit(); return; }
+      const editing = !!quickKcalEditId;
+      $("homeQkFor").textContent = quickKcalDayText(selectedDate || todayISO());
+      $("coachQkFor").textContent = quickKcalDayText(coachDate || selectedDate || todayISO());
+      $("coachQkTitle").textContent = editing ? "Kalorien ändern" : "Nur Kalorien eintragen, ohne Mahlzeit";
+      $("coachQkSave").textContent = editing ? "Änderung speichern" : "Kalorien speichern";
+      $("coachQkCancel").classList.toggle("hidden", !editing);
+    }
+    function saveQuickKcal(prefix, date, editId) {
+      const kcal = parseKcalInput($(prefix + "Kcal").value);
+      if (kcal == null) {
+        toast("Bitte eine Kalorienzahl von 1 bis " + fmtInt(KCAL_ONLY_MAX) + " eintragen");
+        $(prefix + "Kcal").focus();
+        return;
+      }
+      const name = $(prefix + "Note").value.trim() || KCAL_ONLY_NAME;
+      if (!Array.isArray(state.meals)) state.meals = [];
+      const old = editId ? state.meals.find((m) => m.id === editId) : null;
+      const previousDate = old ? old.date : null;
+      if (old) {
+        Object.assign(old, { date, name, kcal });
+      } else {
+        state.meals.push({
+          id: "meal-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+          date, slot: "sonstiges", foodId: null, name, amount: 1, unit: "stuck", grams: null, kcal,
+          protein: null, carbs: null, fat: null, fiber: null, kcalManual: true, kcalOnly: true, estimate: true
+        });
+      }
+      coachDate = date;
+      selectedDate = date;
+      syncDayIntake(date);
+      if (previousDate && previousDate !== date) syncDayIntake(previousDate);
+      save(state);
+      $(prefix + "Kcal").value = "";
+      $(prefix + "Note").value = "";
+      if (document.activeElement) document.activeElement.blur();
+      if (old) closeQuickKcalEdit();
+      render();
+      toast(fmtInt(kcal) + " kcal gespeichert · " + workDateTitle(date) + " zusammen " + fmtInt(mealTotals(date).kcal) + " kcal");
+    }
+    function editQuickKcal(meal) {
+      quickKcalEditId = meal.id;
+      coachDate = meal.date;
+      selectedDate = meal.date;
+      $("coachQkKcal").value = String(meal.kcal);
+      $("coachQkNote").value = meal.name === KCAL_ONLY_NAME ? "" : meal.name;
+      render();
+      $("coachQuickKcal").scrollIntoView({ behavior: "smooth", block: "center" });
+      $("coachQkKcal").focus({ preventScroll: true });
+    }
+    $("homeQuickKcal").addEventListener("submit", (e) => {
+      e.preventDefault();
+      saveQuickKcal("homeQk", selectedDate || todayISO(), null);
+    });
+    $("coachQuickKcal").addEventListener("submit", (e) => {
+      e.preventDefault();
+      saveQuickKcal("coachQk", coachDate || selectedDate || todayISO(), quickKcalEditId);
+    });
+    $("coachQkCancel").addEventListener("click", closeQuickKcalEdit);
+    $("homeEatToday").addEventListener("click", () => setWorkDate(todayISO()));
+    $("homeEatYesterday").addEventListener("click", () => setWorkDate(addDays(todayISO(), -1)));
     function editCoachEntry(id) {
       const meal = (state.meals || []).find((m) => m.id === id);
       if (!meal) return;
+      if (meal.kcalOnly) { editQuickKcal(meal); return; }
       coachEditId = id;
       coachFoodId = meal.foodId;
       coachDate = meal.date;
@@ -9756,7 +9885,10 @@
       if (!el) return;
       const d = selectedDate || todayISO();
       const t = todayISO();
-      el.textContent = d === t ? "wird für heute eingetragen" : (d === addDays(t, -1) ? "wird für gestern eingetragen" : "wird für den " + deDate(d) + " eingetragen");
+      el.textContent = quickKcalDayText(d);
+      renderQuickKcal();
+      $("homeEatToday").classList.toggle("gold", d === t);
+      $("homeEatYesterday").classList.toggle("gold", d === addDays(t, -1));
     }
     async function homeEatRun() {
       const txt = ($("homeEatText").value || "").trim();
