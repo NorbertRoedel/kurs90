@@ -878,7 +878,7 @@
     <div class="lock-card card pad">
       <p class="section-kicker">KURS 90</p>
       <h2 id="lockTitle">Kennwort</h2>
-      <p class="app-version">Version 27.12.2026 j</p>
+      <p class="app-version">Version 27.12.2026 k</p>
       <p class="muted" id="lockCopy">Bitte Kennwort eingeben, um Mein Plan zu öffnen.</p>
       <form id="lockForm">
         <div class="lock-fields" id="lockSetup" hidden>
@@ -925,7 +925,7 @@
         <p class="brand-kicker" id="brandKicker">Heute</p>
         <h1>KURS 90</h1>
         <p class="brand-sub">KURS-90-NEU.html</p>
-        <p class="app-version">Version 27.12.2026 j</p>
+        <p class="app-version">Version 27.12.2026 k</p>
       </div>
     </header>
 
@@ -5861,6 +5861,8 @@
       { id: "everyday-laugenstange", name: "Laugenstange", phrases: ["laugenstange", "laugenstangen", "laugenbroetchen", "laugenecke"], grams: 70, kcal: 190 },
       { id: "everyday-mango", name: "Mango (1 Stück)", phrases: ["mango", "mangos"], grams: 300, kcal: 180 },
       { id: "everyday-avocado", name: "Avocado (1 Stück)", phrases: ["avocado", "avocados"], grams: 150, kcal: 240 },
+      { id: "everyday-pizzabroetchen", name: "Pizzabrötchen (mit Belag)", phrases: ["pizzabroetchen", "pizza broetchen", "pizzasemmel", "pizzabroetchen salami", "pizza broetchen salami"], grams: 100, kcal: 250 },
+      { id: "everyday-pizzabaguette", name: "Pizzabaguette (mit Belag)", phrases: ["pizzabaguette", "pizza baguette", "baguette pizza", "baguettepizza", "pizzabaguettes"], grams: 125, kcal: 290 },
       { id: "everyday-fischbroetchen", name: "Fischbrötchen (Matjes/Bismarck)", phrases: ["fischbroetchen", "fischsemmel", "bismarckbroetchen", "heringsbroetchen", "lachsbroetchen", "krabbenbroetchen", "matjesbroetchen"], grams: 150, kcal: 300 },
       { id: "everyday-broetchen", name: "Brötchen", phrases: ["broetchen"], grams: 50, kcal: 130 },
       { id: "everyday-vollkornbroetchen", name: "Vollkornbrötchen", phrases: ["vollkornbroetchen"], grams: 50, kcal: 120 },
@@ -6467,7 +6469,7 @@
           // „Käsebrötchen“ = Brötchen + Käse: bei Brot/Brötchen auch den Belag erkennen
           if (/^(broetchen|semmel|brot|toast|baguette|brezel|laugenbroetchen)$/.test(head)) {
             const mod0 = word.slice(0, i);
-            const dough = /^(mohn|sesam|kuerbiskern|sonnenblumen|koerner|kuemmel|roggen|weizen|dinkel|vollkorn|mehrkorn|laugen|milch|rosinen|zwiebel|kartoffel|buttermilch|quark|joghurt|hafer|haferflocken|leinsamen|chia|nuss|walnuss|oliven|kraeuter|knoblauch|kaiser|wasser|mais|reis|gersten|sauerteig|malz|schwarz|weiss|grau|misch|bauern|land|kasten|fladen|toast|knaecke|pumpernickel|frueh|sonntags|stuten|hefe|zopf|rosinen|schoko|eiweiss|protein|low|carb|glutenfrei)$/;
+            const dough = /^(pizza|mohn|sesam|kuerbiskern|sonnenblumen|koerner|kuemmel|roggen|weizen|dinkel|vollkorn|mehrkorn|laugen|milch|rosinen|zwiebel|kartoffel|buttermilch|quark|joghurt|hafer|haferflocken|leinsamen|chia|nuss|walnuss|oliven|kraeuter|knoblauch|kaiser|wasser|mais|reis|gersten|sauerteig|malz|schwarz|weiss|grau|misch|bauern|land|kasten|fladen|toast|knaecke|pumpernickel|frueh|sonntags|stuten|hefe|zopf|rosinen|schoko|eiweiss|protein|low|carb|glutenfrei)$/;
             let m = null;
             if (!dough.test(mod0)) {
               [mod0, mod0.replace(/(?<=..[^aeiou])s$/, "")].concat(parseSingulars(mod0)).some(function (mod) {
@@ -6643,6 +6645,8 @@
       }
       return null;
     }
+    const PARSE_TOPPINGS = "salami|kaese|schinken|kochschinken|thunfisch|pilzen?|champignons?|tomaten?|tomatensosse|tomatensauce|mozzarella|paprika|zwiebeln?|oliven|ananas|peperoni|mais|spinat|hackfleisch|hack|haehnchen|haehnchenfleisch|speck|ei|sardellen|rucola|gouda|emmentaler|parmesan|feta|schafskaese|brokkoli|broccoli|kraeutern?|knoblauch|sosse|sauce|knoblauchsosse|knoblauchsauce|kraeutersosse|joghurtsosse|scharf|creme fraiche|schmand|lachs|krabben|meeresfruechten|gemuese|wurst|leberkaese|bacon|cheddar|jalapenos|zucchini|aubergine|kartoffeln?|nudeln";
+    const PARSE_DISH_TOP_RE = new RegExp("\\b(\\S*pizza\\S*|flammkuchen|toast hawaii|\\S*burger|doener(?: kebab)?|duerum|wrap|calzone|lasagne|\\S*auflauf|quiche|\\S*gratin|tarte)\\s+(?:belegt\\s+)?mit\\s+((?:" + PARSE_TOPPINGS + ")(?:\\s*(?:,|und|&|\\s)\\s*(?:" + PARSE_TOPPINGS + "))*)(?=\\s|$|,|\\.)", "g");
     function parseMealText(text) {
       const original = String(text || "").trim();
       if (!original) return { ok: false, error: "Bitte zuerst aufschreiben, was du gegessen oder getrunken hast." };
@@ -6669,7 +6673,13 @@
         hits.push(r);
         return r;
       };
-      const segments = parseSplitSegments(foldFood(original), phrases);
+      // Gericht mit Belag („Pizzabrötchen mit Salami und Käse“): Belag gehört zum Gericht, nicht als eigene Posten
+      const merged = [];
+      const foldedText = foldFood(original).replace(PARSE_DISH_TOP_RE, function (m, dish, tops) {
+        merged.push({ dish: dish, tops: tops.split(/\s*(?:,|und|&|\s)\s*/).filter(Boolean) });
+        return dish;
+      });
+      const segments = parseSplitSegments(foldedText, phrases);
       let segNo = 0;
       segments.forEach(function (seg) {
         segNo++;
@@ -6807,6 +6817,16 @@
           r.ask = true;
           r.note = "Nicht sicher erkannt – bitte unten das richtige Lebensmittel wählen";
         }
+      });
+      merged.forEach(function (mg) {
+        const h = hits.find(function (x) { return x.term && (x.term.indexOf(mg.dish) >= 0 || mg.dish.indexOf(x.term) >= 0); });
+        if (!h) return;
+        const nice = mg.tops.filter(function (t) { return t !== "und"; }).map(function (t) {
+          const tok = String(original).split(/[\s,;]+/).find(function (o) { return foldFood(o) === t; });
+          return tok || t;
+        });
+        h.note = "mit " + nice.join(", ").replace(/, ([^,]*)$/, " und $1") + " – ist im Gericht schon eingerechnet" + (h.ask ? " · bitte prüfen" : "");
+        h.toppingsMerged = true;
       });
       if (!hits.length) return { ok: false, error: "Keine Lebensmittel erkannt. Bitte anders formulieren oder unten einzeln suchen." };
       // Doppelt ist ein Posten nur innerhalb derselben Textstelle.
