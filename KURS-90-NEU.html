@@ -889,7 +889,7 @@
     <div class="lock-card card pad">
       <p class="section-kicker">KURS 90</p>
       <h2 id="lockTitle">Kennwort</h2>
-      <p class="app-version">Version 02.01.2027</p>
+      <p class="app-version">Version 02.01.2027 b</p>
       <p class="muted" id="lockCopy">Bitte Kennwort eingeben, um Mein Plan zu öffnen.</p>
       <form id="lockForm">
         <div class="lock-fields" id="lockSetup" hidden>
@@ -936,7 +936,7 @@
         <p class="brand-kicker" id="brandKicker">Heute</p>
         <h1>KURS 90</h1>
         <p class="brand-sub">KURS-90-NEU.html</p>
-        <p class="app-version">Version 02.01.2027</p>
+        <p class="app-version">Version 02.01.2027 b</p>
       </div>
     </header>
 
@@ -957,6 +957,25 @@
         <p class="home-left-kg" id="homeLeftKg">Nur noch — kg bis zu deinen 90 kg.</p>
         <div class="home-progress-bar" aria-hidden="true"><span id="homeProgressFill"></span></div>
         <p class="home-progress-label" id="homeProgressLabel">🌿 — % geschafft</p>
+      </div>
+      <div class="protein-card" id="proteinCard">
+        <p class="pc-label" id="proteinLabel">Eiweiß heute</p>
+        <p class="pc-value" id="proteinValue">—</p>
+        <div class="eat-bar" id="proteinBar" aria-hidden="true"><span style="width:0%"></span></div>
+        <p class="pc-hint" id="proteinHint" hidden></p>
+        <ul id="proteinIdeas" hidden></ul>
+        <p class="pc-missing" id="proteinMissing" hidden></p>
+        <details id="proteinGoalBox">
+          <summary>Eiweißziel ändern</summary>
+          <div class="start-edit" style="margin-top:0">
+            <div>
+              <label for="pProtein">Ziel in Gramm am Tag</label>
+              <input id="pProtein" type="text" inputmode="numeric" maxlength="6" autocomplete="off" enterkeyhint="done" />
+            </div>
+            <button class="btn gold" type="button" id="btnProtein">Übernehmen</button>
+          </div>
+          <p class="pc-missing">Voreingestellt ist 1 g je Kilo deines Zielgewichts. Leer lassen stellt das wieder her. Bei Nierenproblemen die Menge bitte ärztlich abklären.</p>
+        </details>
       </div>
       <div class="weigh-banner" id="homeWeighBanner"></div>
       <div class="home-sync" id="homeSync" role="status"><span id="homeSyncText">Wird abgeglichen …</span><button class="btn" type="button" id="homeSyncBtn" hidden>Jetzt klären</button></div>
@@ -1025,25 +1044,6 @@
           <strong id="kpiLeft">—</strong>
           <small id="kpiLeftHint">kcal bis zum Tagesbudget</small>
         </div>
-      </div>
-      <div class="protein-card" id="proteinCard">
-        <p class="pc-label" id="proteinLabel">Eiweiß heute</p>
-        <p class="pc-value" id="proteinValue">—</p>
-        <div class="eat-bar" id="proteinBar" aria-hidden="true"><span style="width:0%"></span></div>
-        <p class="pc-hint" id="proteinHint" hidden></p>
-        <ul id="proteinIdeas" hidden></ul>
-        <p class="pc-missing" id="proteinMissing" hidden></p>
-        <details id="proteinGoalBox">
-          <summary>Eiweißziel ändern</summary>
-          <div class="start-edit" style="margin-top:0">
-            <div>
-              <label for="pProtein">Ziel in Gramm am Tag</label>
-              <input id="pProtein" type="text" inputmode="numeric" maxlength="6" autocomplete="off" enterkeyhint="done" />
-            </div>
-            <button class="btn gold" type="button" id="btnProtein">Übernehmen</button>
-          </div>
-          <p class="pc-missing">Voreingestellt ist 1 g je Kilo deines Zielgewichts. Leer lassen stellt das wieder her. Bei Nierenproblemen die Menge bitte ärztlich abklären.</p>
-        </details>
       </div>
       <div class="home-day-data" id="homeDayData">
         <div><span>Gewicht</span><b id="homeDayWeight">—</b></div>
