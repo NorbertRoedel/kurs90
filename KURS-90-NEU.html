@@ -800,6 +800,17 @@
     .quick-kcal-fields { display: grid; grid-template-columns: minmax(110px, 1fr) 2fr; gap: 10px; }
     .quick-kcal-fields input { width: 100%; font-size: 17px; }
     #coachQuickKcal { margin: 0 0 16px; padding: 16px; border-radius: 18px; border: 2px solid #8cc4ea; background: #fff; }
+    /* ---- Eiweiß-Ziel auf der Startseite (Version 2027-01-02) ---- */
+    .protein-card { margin: 0 0 22px; padding: 16px; border-radius: 18px; border: 1px solid var(--line); background: var(--bg-2); }
+    .protein-card .pc-label { margin: 0; font-size: 14px; color: var(--muted); }
+    .protein-card .pc-value { margin: 4px 0 0; font-size: 22px; font-weight: 700; color: var(--cream); font-variant-numeric: tabular-nums; }
+    .protein-card .eat-bar { background: #fff; }
+    .protein-card .eat-bar.reached > span { background: #3f9b68; }
+    .protein-card .pc-hint { margin: 10px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink); }
+    .protein-card .pc-missing { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+    .protein-card ul { margin: 8px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.6; color: var(--ink); }
+    .protein-card details { margin-top: 8px; }
+    .protein-card summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--sage-2); font-size: 15px; }
     .today-nudge.evening { border-color: #e6b450; background: linear-gradient(135deg, #fffaf0, #fff3dc); }
     .today-nudge .tn-icon { font-size: 30px; line-height: 1; }
     .today-nudge .tn-text { flex: 1; min-width: 200px; }
@@ -878,7 +889,7 @@
     <div class="lock-card card pad">
       <p class="section-kicker">KURS 90</p>
       <h2 id="lockTitle">Kennwort</h2>
-      <p class="app-version">Version 27.12.2026 k</p>
+      <p class="app-version">Version 02.01.2027</p>
       <p class="muted" id="lockCopy">Bitte Kennwort eingeben, um Mein Plan zu öffnen.</p>
       <form id="lockForm">
         <div class="lock-fields" id="lockSetup" hidden>
@@ -925,7 +936,7 @@
         <p class="brand-kicker" id="brandKicker">Heute</p>
         <h1>KURS 90</h1>
         <p class="brand-sub">KURS-90-NEU.html</p>
-        <p class="app-version">Version 27.12.2026 k</p>
+        <p class="app-version">Version 02.01.2027</p>
       </div>
     </header>
 
@@ -1014,6 +1025,25 @@
           <strong id="kpiLeft">—</strong>
           <small id="kpiLeftHint">kcal bis zum Tagesbudget</small>
         </div>
+      </div>
+      <div class="protein-card" id="proteinCard">
+        <p class="pc-label" id="proteinLabel">Eiweiß heute</p>
+        <p class="pc-value" id="proteinValue">—</p>
+        <div class="eat-bar" id="proteinBar" aria-hidden="true"><span style="width:0%"></span></div>
+        <p class="pc-hint" id="proteinHint" hidden></p>
+        <ul id="proteinIdeas" hidden></ul>
+        <p class="pc-missing" id="proteinMissing" hidden></p>
+        <details id="proteinGoalBox">
+          <summary>Eiweißziel ändern</summary>
+          <div class="start-edit" style="margin-top:0">
+            <div>
+              <label for="pProtein">Ziel in Gramm am Tag</label>
+              <input id="pProtein" type="text" inputmode="numeric" maxlength="6" autocomplete="off" enterkeyhint="done" />
+            </div>
+            <button class="btn gold" type="button" id="btnProtein">Übernehmen</button>
+          </div>
+          <p class="pc-missing">Voreingestellt ist 1 g je Kilo deines Zielgewichts. Leer lassen stellt das wieder her. Bei Nierenproblemen die Menge bitte ärztlich abklären.</p>
+        </details>
       </div>
       <div class="home-day-data" id="homeDayData">
         <div><span>Gewicht</span><b id="homeDayWeight">—</b></div>
@@ -2182,7 +2212,7 @@
       { id: "more-mc-choco-crispy", need: "100 g Pulver je Sorte" },
       { id: "more-mc-mango", need: "100 g Pulver je Sorte" }
     ];
-    const PROFILE_DEFAULT = { tdeeOverride: null, startWeight: null, dietPref: "normal", allergens: [], waistStart: null, waistTarget: null, holidayMode: false, firstName: null, planWaist: null };
+    const PROFILE_DEFAULT = { tdeeOverride: null, startWeight: null, dietPref: "normal", allergens: [], waistStart: null, waistTarget: null, holidayMode: false, firstName: null, planWaist: null, proteinTarget: null };
 
     const $ = (id) => document.getElementById(id);
     const fmt = (n, d = 2) => (n == null || Number.isNaN(n)) ? "—" : n.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -3016,6 +3046,7 @@
       if (typeof renderBackupNag === "function") renderBackupNag();
       if (typeof renderTodayNudge === "function") renderTodayNudge();
       try { if (typeof renderLowKcalNudge === "function") renderLowKcalNudge(); } catch (e) {}
+      try { if (typeof renderProteinCard === "function") renderProteinCard(); } catch (e) {}
       if (typeof renderWeekTeaser === "function") renderWeekTeaser();
       const lost = Math.max(0, Math.round((PLAN.startWeight - currentW) * 10) / 10);
       if ($("homeWon")) {
@@ -3828,6 +3859,7 @@
             const before = state.profile || {};
             state.profile = { ...PROFILE_DEFAULT, ...data.profile };
             if (state.profile.firstName == null && before.firstName != null) state.profile.firstName = before.firstName;
+            if (!("proteinTarget" in data.profile) && before.proteinTarget != null) state.profile.proteinTarget = before.proteinTarget;
             if (!validWaist(state.profile.planWaist)) state.profile.planWaist = data.plan && validWaist(data.plan.startWaist) ? data.plan.startWaist : (before.planWaist != null ? before.planWaist : null);
           }
           if (Array.isArray(data.foodsCustom)) state.foodsCustom = data.foodsCustom;
@@ -3861,6 +3893,7 @@
       if (!Array.isArray(state.profile.allergens)) state.profile.allergens = [];
       // Kennt der übernommene Stand Vorname oder Start-Bauchumfang noch nicht, bleiben die Werte dieses Geräts
       if (state.profile.firstName == null && ownBefore.firstName != null) state.profile.firstName = ownBefore.firstName;
+      if (!(data.profile && "proteinTarget" in data.profile) && ownBefore.proteinTarget != null) state.profile.proteinTarget = ownBefore.proteinTarget;
       if (!validWaist(state.profile.planWaist)) state.profile.planWaist = data.plan && validWaist(data.plan.startWaist) ? data.plan.startWaist : (ownBefore.planWaist != null ? ownBefore.planWaist : null);
       state.foodsCustom = Array.isArray(data.foodsCustom) ? data.foodsCustom : [];
       state.everydayMemory = data.everydayMemory && typeof data.everydayMemory === "object" ? data.everydayMemory : {};
@@ -10626,6 +10659,87 @@
         if (box) { box.scrollIntoView({ behavior: "smooth", block: "center" }); box.focus(); }
       }));
     }
+    // ---------- Eiweiß-Ziel ----------
+    const PROTEIN_MIN = 40, PROTEIN_MAX = 160;
+    const PROTEIN_HINT_HOUR = 15;
+    const PROTEIN_HINT_GAP = 15;
+    // [Lebensmittel, Gramm, Text]; nur was zu Ernährungsform, Allergien und freien Kalorien passt, wird gezeigt
+    const PROTEIN_IDEAS = [
+      ["magerquark", 250, "250 g Magerquark"],
+      ["more-ms-generic", 30, "1 MORE-Shake (30 g Pulver, mit Wasser)"],
+      ["fisch-thun", 100, "1 Dose Thunfisch in Wasser"],
+      ["skyr-natur", 250, "250 g Skyr"],
+      ["gefluegel-brust", 150, "150 g Hähnchenbrust"],
+      ["ei-ganzes", 116, "2 Eier"],
+      ["quark-cottage", 200, "200 g Hüttenkäse"],
+      ["tofu-natur", 200, "200 g Tofu"],
+      ["linsen-gekocht", 200, "200 g gekochte Linsen"]
+    ];
+    function validProteinTarget(v) { return typeof v === "number" && v >= PROTEIN_MIN && v <= PROTEIN_MAX; }
+    function proteinTarget() {
+      const own = state.profile && state.profile.proteinTarget;
+      return validProteinTarget(own) ? own : Math.round(PLAN.targetWeight);
+    }
+    function proteinIdeas(freeKcal) {
+      const diet = currentDietKey();
+      const block = userAllergens();
+      return PROTEIN_IDEAS.map((x) => ({ food: foodById(x[0]), grams: x[1], text: x[2] }))
+        .filter((x) => x.food && x.food.protein100 != null && x.food.kcal100 != null)
+        .filter((x) => diet === "vegan" ? x.food.diet === "vegan" : (diet !== "vegetarisch" || x.food.diet !== "normal"))
+        .filter((x) => !foodAllergenList(x.food).some((a) => block.indexOf(a) >= 0))
+        .map((x) => ({ text: x.text, protein: scaleNutrient(x.food.protein100, x.grams), kcal: Math.round(x.food.kcal100 * x.grams / 100) }))
+        .filter((x) => freeKcal == null || x.kcal <= freeKcal)
+        .slice(0, 3);
+    }
+    function renderProteinCard() {
+      if (!$("proteinCard")) return;
+      const d = clampWorkDate(selectedDate);
+      const isToday = d === todayISO();
+      const goal = proteinTarget();
+      const tot = mealTotals(d);
+      const have = Math.round(tot.protein || 0);
+      const left = Math.max(0, goal - have);
+      const missing = mealsOf(d).filter((m) => m.protein == null && m.kcal > 0).length;
+      const intake = tot.count ? tot.kcal : (state.logs[d] && state.logs[d].intake);
+      const kcalOnlyDay = !tot.count && intake > 0;
+      const show = (id, text) => { $(id).textContent = text; $(id).hidden = !text; };
+      $("proteinLabel").textContent = isToday ? "Eiweiß heute" : "Eiweiß am " + deDate(d);
+      $("proteinValue").textContent = fmtInt(have) + " von " + fmtInt(goal) + " g" + (left ? " · noch " + fmtInt(left) + " g" : " · geschafft");
+      $("proteinBar").classList.toggle("reached", !left);
+      $("proteinBar").firstElementChild.style.width = clamp(have / goal * 100, 0, 100) + "%";
+      let hint = "", ideas = [];
+      if (!left) hint = "Dein Eiweißziel ist erreicht. 👍";
+      else if (isToday && tot.count && left >= PROTEIN_HINT_GAP && new Date().getHours() >= PROTEIN_HINT_HOUR) {
+        const free = eatBudgetOn().budget - intake;
+        ideas = proteinIdeas(free);
+        hint = ideas.length
+          ? "Denk noch an dein Eiweiß. Das passt heute noch in deine Kalorien:"
+          : "Für heute sind kaum noch Kalorien frei. Plane morgen schon zum Frühstück Eiweiß ein.";
+      }
+      show("proteinHint", hint);
+      $("proteinIdeas").innerHTML = ideas.map((x) => "<li>" + esc(x.text + ": etwa " + fmtInt(x.protein) + " g Eiweiß, " + fmtInt(x.kcal) + " kcal") + "</li>").join("");
+      $("proteinIdeas").hidden = !ideas.length;
+      show("proteinMissing", kcalOnlyDay
+        ? "An diesem Tag stehen nur Kalorien. Wie viel Eiweiß dabei war, ist nicht bekannt."
+        : (missing ? (missing === 1 ? "Bei 1 Eintrag fehlt" : "Bei " + missing + " Einträgen fehlt") + " der Eiweißwert. Wahrscheinlich war es also etwas mehr." : ""));
+      fillIfIdle("pProtein", String(goal));
+    }
+    function saveProteinTarget() {
+      const raw = $("pProtein").value.trim();
+      const n = raw ? parseNum(raw) : null;
+      if (raw && (n == null || n < PROTEIN_MIN || n > PROTEIN_MAX)) {
+        toast("Bitte " + PROTEIN_MIN + " bis " + PROTEIN_MAX + " g eingeben");
+        return;
+      }
+      $("pProtein").blur();
+      state.profile = { ...PROFILE_DEFAULT, ...(state.profile || {}), proteinTarget: n == null ? null : Math.round(n) };
+      save(state);
+      render();
+      $("proteinGoalBox").open = false;
+      toast("Eiweißziel: " + proteinTarget() + " g am Tag");
+    }
+    if ($("btnProtein")) $("btnProtein").addEventListener("click", saveProteinTarget);
+    if ($("pProtein")) $("pProtein").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); saveProteinTarget(); } });
     function renderTodayNudge() {
       const el = $("todayNudge");
       if (!el) return;
@@ -10904,7 +11018,7 @@
     render();
     showView("home");
     initFoodsModule();
-    loadFoodsExtra().then(function () { renderMyFoods(); renderFoods(); renderCoachHits(); });
+    loadFoodsExtra().then(function () { renderMyFoods(); renderFoods(); renderCoachHits(); renderProteinCard(); });
     loadFoodsBls().then(function () { renderFoods(); renderCoachHits(); });
     initCoachModule();
     initParseModule();
